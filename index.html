@@ -1,1799 +1,1801 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <script>
-    (function () {
-      var saved = localStorage.getItem("ryanto_theme");
-      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
-    })();
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYANTO — Fashion That Moves With You</title>
-  <meta name="description" content="RYANTO — modern, minimal fashion essentials for men and women. Shop new-season tees, shirts and dresses with fast delivery and easy 15-day returns.">
-  <meta name="theme-color" content="#00000">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="canonical" href="https://www.ryanto.example/">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RYANTO">
-  <meta property="og:title" content="RYANTO — Fashion That Moves With You">
-  <meta property="og:description" content="Modern, minimal fashion essentials for men and women. New season, fast delivery, easy returns.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80">
-  <meta property="og:url" content="https://www.ryanto.example/">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RYANTO — Fashion That Moves With You">
-  <meta name="twitter:description" content="Modern, minimal fashion essentials for men and women.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Ctext x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='800' fill='%23f4f3ef' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --black: #090909;
-      --white: #f4f3ef;
-      --soft: #e9e8e4;
-      --muted: #747474;
-      --border: #d4d3ce;
-      --max: 1440px;
-      --surface: #fff;
-      --surface-2: #ddd;
-      color-scheme: light;
-    }
-
-    [data-theme="dark"] {
-      --black: #f4f3ef;
-      --white: #121212;
-      --soft: #1c1c1c;
-      --muted: #a3a3a3;
-      --border: #2e2e2e;
-      --surface: #1a1a1a;
-      --surface-2: #2a2a2a;
-      color-scheme: dark;
-    }
-
-    .theme-toggle {
-      background: none; border: 1px solid var(--border); border-radius: 50%;
-      width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer;
-      color: var(--black); flex: 0 0 auto;
-    }
-    .theme-toggle svg { width: 16px; height: 16px; }
-    .theme-toggle .icon-moon { display: none; }
-    [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
-    [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
-
-    .back-to-top {
-      position: fixed; bottom: 24px; right: 24px; z-index: 90;
-      width: 44px; height: 44px; border-radius: 50%; border: 0;
-      background: var(--black); color: var(--white); cursor: pointer;
-      display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.25);
-      opacity: 0; pointer-events: none; transform: translateY(10px);
-      transition: opacity .25s ease, transform .25s ease;
-    }
-    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .back-to-top svg { width: 18px; height: 18px; }
-
-    @media print {
-      .topbar, header, .cart-overlay, .cart-drawer, .toast-container,
-      .back-to-top, .hero-buttons, .skip-link, footer .footer-inner > div:last-child { display: none !important; }
-      body { background: #fff; color: #000; }
-      a { text-decoration: underline; }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", Arial, sans-serif;
-      background: var(--white);
-      color: var(--black);
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      user-select: none;
-    }
-
-    p, .product-description, #detailsText, .description-box {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-    }
-
-    :focus-visible {
-      outline: 2px solid #090909;
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 10px;
-      top: -60px;
-      background: #090909;
-      color: #fff;
-      padding: 12px 18px;
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 700;
-      z-index: 999;
-      transition: top .2s ease;
-    }
-
-    .skip-link:focus {
-      top: 10px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* ---------- TOP BAR ---------- */
-    .topbar {
-      height: 28px;
-      background: #050505;
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 5%;
-      font-size: 8px;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .top-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    /* ---------- HEADER ---------- */
-    header {
-      background: var(--white);
-      position: relative;
-      z-index: 20;
-    }
-
-    .nav {
-      max-width: var(--max);
-      margin: auto;
-      min-height: 82px;
-      padding: 0 5%;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .nav-left,
-    .nav-right {
-      display: flex;
-      align-items: center;
-    }
-
-    .nav-left {
-      gap: 30px;
-    }
-
-    .nav-right {
-      justify-content: flex-end;
-      gap: 22px;
-    }
-
-    .nav-link {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-      transition: opacity .2s ease;
-    }
-
-    .nav-link:hover {
-      opacity: .5;
-    }
-
-    .logo {
-      font-family: "Manrope", sans-serif;
-      font-size: 31px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      line-height: 1;
-    }
-
-    .nav-action {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 10px;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav-action svg {
-      width: 18px;
-      height: 18px;
-      stroke-width: 1.4;
-    }
-
-    .mobile-menu {
-      display: none;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    /* ---------- HERO ---------- */
-    .hero {
-      position: relative;
-      min-height: 610px;
-      max-width: var(--max);
-      margin: auto;
-      overflow: hidden;
-      background: #deddd9;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: grayscale(100%);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(232,231,227,.96) 0%, rgba(232,231,227,.3) 35%, rgba(232,231,227,0) 62%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 0 7%;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      line-height: 1.8;
-      letter-spacing: .32em;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .hero-word {
-      position: absolute;
-      left: 6%;
-      top: 50%;
-      transform: translateY(-48%);
-      font-size: clamp(100px, 17vw, 255px);
-      font-weight: 800;
-      line-height: .75;
-      letter-spacing: -.09em;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-side {
-      position: relative;
-      z-index: 3;
-      width: 190px;
-      margin-top: -180px;
-    }
-
-    .hero-side .eyebrow {
-      margin-bottom: 18px;
-    }
-
-    .hero-side p {
-      width: 100px;
-      height: 1px;
-      background: #777;
-      margin-bottom: 0;
-    }
-
-    .hero-buttons {
-      position: absolute;
-      bottom: 52px;
-      left: 7%;
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      z-index: 4;
-    }
-
-
-    /* WhatsApp ordering */
-    .whatsapp-order {
-      background: #111;
-      color: #fff;
-      border: 0;
-      padding: 14px 20px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .whatsapp-order:hover {
-      opacity: .88;
-      transform: translateY(-2px);
-    }
-
-    .btn {
-      border: 0;
-      background: #090909;
-      color: #fff;
-      padding: 14px 23px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform .2s, background .2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background: #222;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: #111;
-      padding: 14px 2px;
-      border-bottom: 1px solid #111;
-    }
-
-    .collection-label {
-      position: absolute;
-      right: 7%;
-      bottom: 56px;
-      z-index: 4;
-      font-size: 9px;
-      line-height: 1.7;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-
-    .collection-label::after {
-      content: "";
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: #111;
-      margin-top: 10px;
-    }
-
-    /* ---------- CATEGORY STRIP ---------- */
-    .categories {
-      max-width: var(--max);
-      margin: auto;
-      background: #0a0a0a;
-      color: #fff;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 25px 5%;
-      gap: 28px;
-    }
-
-    .category {
-      display: grid;
-      grid-template-columns: 70px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .category img {
-      width: 70px;
-      height: 95px;
-      object-fit: cover;
-      filter: grayscale(100%);
-    }
-
-    .category h3 {
-      font-size: 13px;
-      letter-spacing: .05em;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .category p {
-      font-size: 10px;
-      color: #aaa;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .category a {
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      border-bottom: 1px solid #fff;
-      padding-bottom: 3px;
-    }
-
-    /* ---------- NEW SEASON ---------- */
-    .season {
-      max-width: var(--max);
-      min-height: 390px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 40% 60%;
-      overflow: hidden;
-      background: #d8d7d3;
-    }
-
-    .season-copy {
-      padding: 70px 7%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .season-copy h2 {
-      font-size: clamp(42px, 5vw, 72px);
-      line-height: .92;
-      letter-spacing: -.05em;
-      margin: 20px 0;
-      text-transform: uppercase;
-    }
-
-    .season-copy p {
-      max-width: 220px;
-      font-size: 12px;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    .season-image {
-      height: 390px;
-      object-fit: cover;
-      object-position: center 25%;
-      filter: grayscale(100%);
-    }
-
-    /* ---------- TRUST STRIP ---------- */
-    .trust {
-      max-width: var(--max);
-      margin: auto;
-      padding: 37px 5%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 25px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .trust-icon {
-      width: 28px;
-      height: 28px;
-      flex: 0 0 auto;
-    }
-
-    .trust h4 {
-      font-size: 10px;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .trust p {
-      color: #6f6f6f;
-      font-size: 9px;
-    }
-
-    /* ---------- PRODUCTS ---------- */
-    .women-products { border-top: 1px solid var(--border); margin-top: 10px; }
-
-
-    /* RYANTO: black background for For Him / For Her product sections */
-    #men-products,
-    #women-products {
-      background: #090909;
-      color: #fff;
-      padding-left: 5%;
-      padding-right: 5%;
-      padding-bottom: 55px;
-    }
-
-    #men-products .eyebrow,
-    #women-products .eyebrow {
-      color: #aaa;
-    }
-
-    #men-products .view-all,
-    #women-products .view-all {
-      color: #fff;
-      border-bottom-color: #fff;
-    }
-
-    #men-products .product-name,
-    #women-products .product-name {
-      color: #fff;
-    }
-
-    #men-products .product-price,
-    #women-products .product-price {
-      color: #aaa;
-    }
-
-    #men-products .heart,
-    #women-products .heart {
-      background: rgba(255,255,255,.85);
-      color: #090909;
-    }
-
-    .products-section {
-      max-width: var(--max);
-      margin: auto;
-      padding: 55px 5% 90px;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .section-heading h2 {
-      font-size: 19px;
-      letter-spacing: .03em;
-      text-transform: uppercase;
-    }
-
-    .view-all {
-      font-size: 9px;
-      text-transform: uppercase;
-      font-weight: 700;
-      border-bottom: 1px solid #111;
-      padding-bottom: 4px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .product {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .product-image {
-      position: relative;
-      overflow: hidden;
-      background: var(--surface-2);
-      aspect-ratio: .77;
-    }
-
-    .product-image img {
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(30%);
-      transition: transform .5s ease;
-    }
-
-    .product:hover .product-image img {
-      transform: scale(1.04);
-    }
-
-    .heart {
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      width: 30px;
-      height: 30px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(255,255,255,.75);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .heart svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .product-info {
-      padding: 13px 2px;
-    }
-
-    .product-name {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .product-price {
-      font-size: 10px;
-      color: #666;
-      margin-bottom: 10px;
-    }
-
-    .product-link { display: block; color: inherit; text-decoration: none; }
-
-    .product-image .product-link {
-      position: absolute;
-      inset: 0;
-      display: block;
-    }
-
-    .product-actions { display: flex; flex-direction: column; gap: 6px; }
-
-    .add-to-bag {
-      background: transparent;
-      color: #111;
-      border: 1px solid #111;
-      padding: 11px 14px;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background .2s, color .2s;
-    }
-
-    .add-to-bag:hover { background: #111; color: #fff; }
-
-    #men-products .add-to-bag,
-    #women-products .add-to-bag {
-      border-color: #fff;
-      color: #fff;
-    }
-
-    #men-products .add-to-bag:hover,
-    #women-products .add-to-bag:hover {
-      background: #fff;
-      color: #090909;
-    }
-
-    .heart[aria-pressed="true"] svg { fill: currentColor; }
-
-    /* ---------- NAV ACTION BADGES ---------- */
-    .nav-action { position: relative; }
-
-    .cart-badge {
-      position: absolute;
-      top: -6px;
-      right: -8px;
-      background: #090909;
-      color: #fff;
-      font-size: 8px;
-      font-weight: 700;
-      min-width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      padding: 0 2px;
-    }
-
-    /* ---------- TOAST ---------- */
-    .toast-container {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .toast {
-      background: #090909;
-      color: #fff;
-      padding: 13px 22px;
-      font-size: 11px;
-      letter-spacing: .02em;
-      border-radius: 3px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.25);
-      animation: toastIn .25s ease, toastOut .3s ease 2.2s forwards;
-      white-space: nowrap;
-    }
-
-    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes toastOut { to { opacity: 0; transform: translateY(6px); } }
-
-    /* ---------- CART DRAWER ---------- */
-    .cart-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,.45);
-      z-index: 98; opacity: 0; pointer-events: none; transition: opacity .25s ease;
-    }
-
-    .cart-overlay.open { opacity: 1; pointer-events: auto; }
-
-    .cart-drawer {
-      position: fixed; top: 0; right: 0; height: 100%;
-      width: 400px; max-width: 92vw; background: var(--surface);
-      z-index: 99; transform: translateX(100%);
-      transition: transform .32s cubic-bezier(.4,0,.2,1);
-      display: flex; flex-direction: column;
-      box-shadow: -12px 0 40px rgba(0,0,0,.15);
-    }
-
-    .cart-drawer.open { transform: translateX(0); }
-
-    .cart-header {
-      padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cart-header h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
-
-    .cart-close {
-      background: none; border: 0; cursor: pointer; font-size: 22px; line-height: 1; color: #111;
-    }
-
-    .cart-items { flex: 1; overflow-y: auto; padding: 6px 24px; }
-
-    .cart-item {
-      display: grid; grid-template-columns: 60px 1fr; gap: 14px;
-      padding: 16px 0; border-bottom: 1px solid var(--border);
-    }
-
-    .cart-item img { width: 60px; height: 74px; object-fit: cover; }
-
-    .cart-item-name { font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
-    .cart-item-meta { font-size: 10px; color: #777; margin-bottom: 8px; }
-
-    .cart-item-row { display: flex; justify-content: space-between; align-items: center; }
-
-    .cart-item-remove {
-      font-size: 9px; text-transform: uppercase; font-weight: 700; letter-spacing: .04em;
-      background: none; border: 0; cursor: pointer; color: #777; text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .cart-item-price { font-size: 11px; font-weight: 700; }
-
-    .cart-empty { text-align: center; padding: 60px 10px; font-size: 12px; color: #777; }
-    .cart-empty span { display: block; font-size: 30px; margin-bottom: 14px; }
-
-    .cart-footer { padding: 20px 24px 24px; border-top: 1px solid var(--border); }
-
-    .cart-subtotal {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px;
-    }
-
-    .cart-checkout-note { font-size: 9px; color: #888; margin-top: 10px; text-align: center; }
-
-    /* ---------- FOOTER ---------- */
-    footer {
-      background: #080808;
-      color: #fff;
-      padding: 60px 5%;
-    }
-
-    .footer-inner {
-      max-width: var(--max);
-      margin: auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 50px;
-    }
-
-    footer .logo {
-      font-size: 28px;
-      margin-bottom: 18px;
-    }
-
-    footer p {
-      color: #999;
-      max-width: 270px;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    footer h4 {
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    footer li {
-      list-style: none;
-      margin-bottom: 11px;
-    }
-
-    footer li a {
-      color: #999;
-      font-size: 10px;
-    }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 900px) {
-      .nav {
-        min-height: 65px;
-      }
-
-      .nav-left {
-        display: none;
-      }
-
-      .nav {
-        grid-template-columns: 35px 1fr auto;
-      }
-
-      .mobile-menu {
-        display: block;
-      }
-
-      .logo {
-        justify-self: center;
-        font-size: 25px;
-      }
-
-      .nav-right .nav-action span:not(.cart-badge) {
-        position: absolute;
-        width: 1px; height: 1px; padding: 0; margin: -1px;
-        overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-      }
-
-      .nav-right {
-        gap: 10px;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      .hero-word {
-        font-size: 21vw;
-        left: 4%;
-      }
-
-      .categories {
-        grid-template-columns: 1fr;
-      }
-
-      .category {
-        grid-template-columns: 75px 1fr;
-      }
-
-      .season {
-        grid-template-columns: 1fr;
-      }
-
-      .season-copy {
-        min-height: 300px;
-      }
-
-      .season-image {
-        height: 430px;
-      }
-
-      .trust {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .products {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-inner {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .topbar {
-        justify-content: center;
-        height: 25px;
-      }
-
-      .topbar .top-links {
-        display: none;
-      }
-
-      .hero {
-        min-height: 540px;
-      }
-
-      .hero-content {
-        padding: 35px 6%;
-        align-self: flex-start;
-        margin-top: 55px;
-      }
-
-      .hero-side {
-        margin-top: 0;
-      }
-
-      .hero-word {
-        top: 50%;
-        font-size: 25vw;
-      }
-
-      .hero-buttons {
-        left: 6%;
-        bottom: 30px;
-      }
-
-      .collection-label {
-        right: 6%;
-        bottom: 30px;
-      }
-
-      .trust {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px 12px;
-      }
-
-      .trust-item {
-        align-items: flex-start;
-      }
-
-      .trust p {
-        line-height: 1.4;
-      }
-
-      .products-section {
-        padding-top: 40px;
-      }
-
-      .products {
-        gap: 10px;
-      }
-
-      .footer-inner {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <!-- =========================================================
-       BUSINESS CUSTOMIZATION GUIDE
-       Search this file for these labels to quickly customize:
-       [CHANGE BUSINESS NAME]   = replace RYANTO with your brand
-       [CHANGE TAGLINE]         = change the main brand message
-       [CHANGE PRICE]           = change product prices
-       [CHANGE IMAGE]           = replace product/hero image URLs
-       [ADD PRODUCT]            = duplicate a product card
-       [CHANGE CATEGORY]        = change Men/Women/Kids
-       [CHANGE DELIVERY]        = change delivery text
-       Product details are stored in product.html.
-       ========================================================= -->
-
-
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <span>Free delivery on orders above ₹999</span>
-    <div class="top-links">
-      <a href="#">Download App</a>
-      <a href="#">Track Order</a>
-      <a href="#">Help</a>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <nav class="nav">
-      <button class="mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="desktopNav" onclick="toggleMenu()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-      </button>
-
-      <div class="nav-left" id="desktopNav">
-        <a class="nav-link" href="#men">Men</a>
-        <a class="nav-link" href="#women">Women</a>
-        <a class="nav-link" href="#kids">Kids</a>
-        <a class="nav-link" href="#">Beauty</a>
-      </div>
-
-      <a href="#" class="logo">RYANTO</a>
-
-      <div class="nav-right">
-        <a class="nav-action" href="#products" aria-label="Search products">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-4-4"></path>
-          </svg>
-          <span>Search</span>
-        </a>
-
-        <a class="nav-action" href="#" aria-label="Account login">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 21c.7-4 3.2-6 8-6s7.3 2 8 6"></path>
-          </svg>
-          <span>Login</span>
-        </a>
-
-        <button class="nav-action" style="background:none;border:0;cursor:pointer;" aria-label="View wishlist" onclick="openDrawer('wishlist')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"></path>
-          </svg>
-          <span>Wishlist</span>
-          <span class="cart-badge" id="wishlistCount" hidden>0</span>
-        </button>
-
-        <button class="nav-action" style="background:none;border:0;cursor:pointer;" aria-label="Open shopping cart" onclick="openCart()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M5 8h14l-1 12H6L5 8Z"></path>
-            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
-          </svg>
-          <span>Cart</span>
-          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
-        </button>
-
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- HERO -->
-  <main id="main">
-    <section class="hero">
-      <!-- Replace this image URL with your own hero image -->
-      <img
-        class="hero-image"
-        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85"
-        alt="Fashion model wearing RYANTO's new season collection"
-        fetchpriority="high"
-        decoding="async"
-      />
-
-      <div class="hero-word">RYANTO</div>
-
-      <div class="hero-content">
-        <div class="hero-side">
-          <div class="eyebrow">Fashion<br>That Moves<br>With You.</div>
-          <p></p>
-        </div>
-      </div>
-
-      <div class="hero-buttons">
-        <a class="btn" href="#products">Shop Now</a>
-        <a class="btn btn-outline" href="#season">Explore New In</a>
-      </div>
-
-      <div class="collection-label">
-        New<br>Collection<br>2024
-      </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="categories">
-      <div class="category" id="men">
-        <img src="https://images.unsplash.com/photo-1506629905607-d9e29b7f9c08?auto=format&fit=crop&w=500&q=80" alt="Men" loading="lazy" decoding="async">
-        <div>
-          <h3>Men</h3>
-          <p>Elevated everyday essentials.</p>
-          <a href="#men-products">Shop Men →</a>
-        </div>
-      </div>
-
-      <div class="category" id="women">
-        <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=500&q=80" alt="Women" loading="lazy" decoding="async">
-        <div>
-          <h3>Women</h3>
-          <p>Effortless style for every you.</p>
-          <a href="#women-products">Shop Women →</a>
-        </div>
-      </div>
-
-      <div class="category" id="kids">
-        <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=500&q=80" alt="Kids" loading="lazy" decoding="async">
-        <div>
-          <h3>Kids</h3>
-          <p>Comfort meets cool everyday.</p>
-          <a href="#products">Shop Kids →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEW SEASON -->
-    <section class="season" id="season">
-      <div class="season-copy">
-        <div class="eyebrow">New Season</div>
-        <h2>New<br>Vibes</h2>
-        <p>Discover everything new and now.</p>
-        <div>
-          <a href="#products" class="btn">Explore Collection</a>
-        </div>
-      </div>
-
-      <img
-        class="season-image"
-        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85"
-        alt="New season fashion"
-        loading="lazy"
-        decoding="async"
-      >
-    </section>
-
-    <!-- TRUST -->
-    <section class="trust">
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-          <path d="M3 9h17v14H3zM20 14h5l4 4v5h-9z"></path>
-          <circle cx="9" cy="25" r="2.5"></circle>
-          <circle cx="25" cy="25" r="2.5"></circle>
-        </svg>
-        <div>
-          <h4>Fast Delivery</h4>
-          <p>Quick & safe delivery</p>
-        </div>
-      </div>
-
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-          <path d="M4 8 16 3l12 5-12 5L4 8Z"></path>
-          <path d="M4 8v15l12 6 12-6V8M16 13v16"></path>
-        </svg>
-        <div>
-          <h4>Easy Returns</h4>
-          <p>Within 15 days</p>
-        </div>
-      </div>
-
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-          <circle cx="16" cy="16" r="12"></circle>
-          <path d="m11 16 3 3 7-7"></path>
-        </svg>
-        <div>
-          <h4>Quality Assured</h4>
-          <p>Best fashion, best quality</p>
-        </div>
-      </div>
-
-      <div class="trust-item">
-        <svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-          <rect x="7" y="13" width="18" height="15" rx="2"></rect>
-          <path d="M11 13V9a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <div>
-          <h4>Secure Payment</h4>
-          <p>100% secure checkout</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOR HIM PRODUCTS: copy a product card below to add another -->
-    <section class="products-section" id="men-products">
-      <div class="section-heading"><div><div class="eyebrow">For Him</div><h2>Men's Collection</h2></div><a href="#men-products" class="view-all">View All</a></div>
-      <div class="products">
-        <article class="product" data-id="classic-black-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=classic-black-tee" aria-label="View Classic Black Tee">
-              <img src="images/1.jpg" alt="Classic Black Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="classic-black-tee" onclick="toggleHeart(this)" aria-label="Add Classic Black Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=classic-black-tee"><div class="product-name">Classic Black Tee</div></a>
-            <div class="product-price">₹1,299</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="classic-black-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="classic-black-tee" data-price="1,299" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 2-->
-        <article class="product" data-id="oversized-essential-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=oversized-essential-tee" aria-label="View Oversized Essential Tee">
-              <img src="images/2.jpg" alt="Oversized Essential Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="oversized-essential-tee" onclick="toggleHeart(this)" aria-label="Add Oversized Essential Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=oversized-essential-tee"><div class="product-name">Oversized Essential Tee</div></a>
-            <div class="product-price">₹1,499</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="oversized-essential-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="oversized-essential-tee" data-price="1,499" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 3-->
-        <article class="product" data-id="relaxed-graphic-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
-              <img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee"><div class="product-name">Relaxed Graphic Tee</div></a>
-            <div class="product-price">₹1,799</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 4-->
-        <article class="product" data-id="minimal-cotton-shirt">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=minimal-cotton-shirt" aria-label="View Minimal Cotton Shirt">
-              <img src="images/4.jpg" alt="Minimal Cotton Shirt" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="minimal-cotton-shirt" onclick="toggleHeart(this)" aria-label="Add Minimal Cotton Shirt to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=minimal-cotton-shirt"><div class="product-name">Minimal Cotton Shirt</div></a>
-            <div class="product-price">₹2,499</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="minimal-cotton-shirt" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="minimal-cotton-shirt" data-price="2,499" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 5-->
-        <article class="product" data-id="relaxed-graphic-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
-              <img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee"><div class="product-name">Relaxed Graphic Tee</div></a>
-            <div class="product-price">₹1,799</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 6-->
-        <article class="product" data-id="relaxed-graphic-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
-              <img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee"><div class="product-name">Relaxed Graphic Tee</div></a>
-            <div class="product-price">₹1,799</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 7-->
-        <article class="product" data-id="relaxed-graphic-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
-              <img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=relaxed-graphic-tee"><div class="product-name">Relaxed Graphic Tee</div></a>
-            <div class="product-price">₹1,799</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS 8-->
-        <article class="product" data-id="track-jacket">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=track-jacket" aria-label="View Track Jacket">
-              <img src="images/7.jpg" alt="Tracket Jacket" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="track-jacket" onclick="toggleHeart(this)" aria-label="Add Track Jacket to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=track-jacket"><div class="product-name">Track Jacket</div></a>
-            <div class="product-price">₹1,799</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="track-jacket" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="track-jacket" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <!-- FOR HIM PRODUCTS -->
-      </div>
-    </section>
-
-    <!-- FOR HER PRODUCTS: copy a product card below to add another -->
-    <section class="products-section" id="women-products">
-      <div class="section-heading"><div><div class="eyebrow">For Her</div><h2>Women's Collection</h2></div><a href="#women-products" class="view-all">View All</a></div>
-      <div class="products">
-        <article class="product" data-id="women-relaxed-top">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=women-relaxed-top" aria-label="View Women's Relaxed Top">
-              <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=85" alt="Women's Relaxed Top" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="women-relaxed-top" onclick="toggleHeart(this)" aria-label="Add Women's Relaxed Top to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=women-relaxed-top"><div class="product-name">Women's Relaxed Top</div></a>
-            <div class="product-price">₹1,599</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="women-relaxed-top" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="women-relaxed-top" data-price="1,599" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <article class="product" data-id="women-minimal-dress">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=women-minimal-dress" aria-label="View Minimal Everyday Dress">
-              <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85" alt="Minimal Everyday Dress" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="women-minimal-dress" onclick="toggleHeart(this)" aria-label="Add Minimal Everyday Dress to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=women-minimal-dress"><div class="product-name">Minimal Everyday Dress</div></a>
-            <div class="product-price">₹2,299</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="women-minimal-dress" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="women-minimal-dress" data-price="2,299" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <article class="product" data-id="women-oversized-shirt">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=women-oversized-shirt" aria-label="View Oversized Cotton Shirt">
-              <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=85" alt="Oversized Cotton Shirt" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="women-oversized-shirt" onclick="toggleHeart(this)" aria-label="Add Oversized Cotton Shirt to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=women-oversized-shirt"><div class="product-name">Oversized Cotton Shirt</div></a>
-            <div class="product-price">₹2,099</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="women-oversized-shirt" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="women-oversized-shirt" data-price="2,099" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-        <article class="product" data-id="women-casual-tee">
-          <div class="product-image">
-            <a class="product-link" href="product.html?id=women-casual-tee" aria-label="View Essential Women's Tee">
-              <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=85" alt="Essential Women's Tee" loading="lazy" decoding="async">
-            </a>
-            <button class="heart" data-id="women-casual-tee" onclick="toggleHeart(this)" aria-label="Add Essential Women's Tee to wishlist" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
-          </div>
-          <div class="product-info">
-            <a class="product-link" href="product.html?id=women-casual-tee"><div class="product-name">Essential Women's Tee</div></a>
-            <div class="product-price">₹1,399</div>
-            <div class="product-actions">
-              <button class="add-to-bag" data-id="women-casual-tee" onclick="quickAddToCart(this)">Add to Bag</button>
-              <button class="whatsapp-order" data-id="women-casual-tee" data-price="1,399" onclick="quickWhatsAppOrder(this)">Order on WhatsApp</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="logo">RYANTO</div>
-        <p>Modern essentials designed for people who move with confidence. Fashion that moves with you.</p>
-      </div>
-
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="#men">Men</a></li>
-          <li><a href="#women">Women</a></li>
-          <li><a href="#kids">Kids</a></li>
-          <li><a href="#products">New Arrivals</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Help</h4>
-        <ul>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">Returns</a></li>
-          <li><a href="#">FAQ</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Follow</h4>
-        <ul>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Pinterest</a></li>
-        </ul>
-      </div>
-    </div>
-    <p style="text-align:center;margin-top:40px;font-size:9px;color:#777;" id="copyrightLine">© RYANTO — Fashion That Moves With You.</p>
-  </footer>
-
-  <button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
-  </button>
-
-  <!-- CART DRAWER (also used for Wishlist view) -->
-  <div class="cart-overlay" id="cartOverlay" onclick="closeDrawer()"></div>
-  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <div class="cart-header">
-      <h2 id="drawerTitle">Your Bag</h2>
-      <button class="cart-close" onclick="closeDrawer()" aria-label="Close">&times;</button>
-    </div>
-    <div class="cart-items" id="drawerItems"></div>
-    <div class="cart-footer" id="cartFooter">
-      <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
-      <button class="btn" style="width:100%;" onclick="checkoutOnWhatsApp()">Checkout on WhatsApp</button>
-      <p class="cart-checkout-note">Taxes and delivery calculated at confirmation.</p>
-    </div>
-  </div>
-
-  <!-- TOASTS -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <script>
-    /* =========================================================
-       SHARED STORE (localStorage) — cart + wishlist
-       Kept in sync with product.html via the same storage keys.
-       ========================================================= */
-    const WHATSAPP_NUMBER = "917306880738";
-
-    const Store = {
-      CART_KEY: "ryanto_cart",
-      WISHLIST_KEY: "ryanto_wishlist",
-      getCart() {
-        try { return JSON.parse(localStorage.getItem(this.CART_KEY)) || []; }
-        catch (e) { return []; }
-      },
-      saveCart(cart) { localStorage.setItem(this.CART_KEY, JSON.stringify(cart)); },
-      getWishlist() {
-        try { return JSON.parse(localStorage.getItem(this.WISHLIST_KEY)) || []; }
-        catch (e) { return []; }
-      },
-      saveWishlist(list) { localStorage.setItem(this.WISHLIST_KEY, JSON.stringify(list)); }
-    };
-
-    let drawerMode = "cart";
-
-    function showToast(message) {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      toast.className = "toast";
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 2600);
-    }
-
-    function updateBadges() {
-      const cart = Store.getCart();
-      const cartTotal = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = cartTotal;
-
-      const wishlist = Store.getWishlist();
-      const wishBadge = document.getElementById("wishlistCount");
-      if (wishlist.length > 0) {
-        wishBadge.hidden = false;
-        wishBadge.textContent = wishlist.length;
-      } else {
-        wishBadge.hidden = true;
-      }
-
-      document.querySelectorAll(".heart[data-id]").forEach(btn => {
-        const active = wishlist.includes(btn.dataset.id);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-        btn.querySelector("svg").setAttribute("fill", active ? "currentColor" : "none");
-      });
-    }
-
-    function readProductCard(id) {
-      const card = document.querySelector('.product[data-id="' + id + '"]');
-      if (!card) return null;
-      return {
-        id,
-        name: card.querySelector(".product-name").textContent.trim(),
-        price: parseInt(card.querySelector(".whatsapp-order").dataset.price.replace(/,/g, ""), 10),
-        image: card.querySelector("img").getAttribute("src")
-      };
-    }
-
-    function quickAddToCart(button) {
-      const id = button.dataset.id;
-      const product = readProductCard(id);
-      if (!product) return;
-
-      const cart = Store.getCart();
-      const existing = cart.find(item => item.id === id && !item.size && !item.color);
-      if (existing) { existing.qty += 1; }
-      else { cart.push({ id, name: product.name, price: product.price, image: product.image, qty: 1, size: "", color: "" }); }
-
-      Store.saveCart(cart);
-      updateBadges();
-      showToast(product.name + " added to bag");
-    }
-
-    function toggleHeart(button) {
-      const id = button.dataset.id;
-      let wishlist = Store.getWishlist();
-      const active = wishlist.includes(id);
-
-      if (active) {
-        wishlist = wishlist.filter(w => w !== id);
-        showToast("Removed from wishlist");
-      } else {
-        wishlist.push(id);
-        showToast("Added to wishlist");
-      }
-
-      Store.saveWishlist(wishlist);
-      updateBadges();
-    }
-
-    /* ---------- CART / WISHLIST DRAWER ---------- */
-    function openCartDrawer() { openDrawer("cart"); }
-
-    function openDrawer(mode) {
-      drawerMode = mode;
-      document.getElementById("drawerTitle").textContent = mode === "cart" ? "Your Bag" : "Your Wishlist";
-      document.getElementById("cartFooter").style.display = mode === "cart" ? "block" : "none";
-      renderDrawer();
-      document.getElementById("cartOverlay").classList.add("open");
-      document.getElementById("cartDrawer").classList.add("open");
-    }
-
-    function closeDrawer() {
-      document.getElementById("cartOverlay").classList.remove("open");
-      document.getElementById("cartDrawer").classList.remove("open");
-    }
-
-    function openCart() { openDrawer("cart"); }
-
-    function renderDrawer() {
-      const container = document.getElementById("drawerItems");
-      container.innerHTML = "";
-
-      if (drawerMode === "cart") {
-        const cart = Store.getCart();
-        if (cart.length === 0) {
-          container.innerHTML = '<div class="cart-empty"><span>🛍️</span>Your bag is empty.</div>';
-          document.getElementById("cartSubtotal").textContent = "₹0";
-          return;
-        }
-        let subtotal = 0;
-        cart.forEach((item, index) => {
-          subtotal += item.price * item.qty;
-          const row = document.createElement("div");
-          row.className = "cart-item";
-          row.innerHTML =
-            '<img src="' + item.image + '" alt="' + item.name + '">' +
-            '<div class="cart-item-info">' +
-              '<div class="cart-item-name">' + item.name + '</div>' +
-              '<div class="cart-item-meta">' +
-                (item.size ? "Size: " + item.size + " · " : "") +
-                (item.color ? "Colour: " + item.color + " · " : "") +
-                "Qty: " + item.qty +
-              '</div>' +
-              '<div class="cart-item-row">' +
-                '<span class="cart-item-price">₹' + (item.price * item.qty).toLocaleString("en-IN") + '</span>' +
-                '<button class="cart-item-remove" onclick="removeCartItem(' + index + ')">Remove</button>' +
-              '</div>' +
-            '</div>';
-          container.appendChild(row);
-        });
-        document.getElementById("cartSubtotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
-      } else {
-        const wishlist = Store.getWishlist();
-        if (wishlist.length === 0) {
-          container.innerHTML = '<div class="cart-empty"><span>♡</span>Your wishlist is empty.</div>';
-          return;
-        }
-        wishlist.forEach(id => {
-          const product = readProductCard(id);
-          if (!product) return;
-          const row = document.createElement("div");
-          row.className = "cart-item";
-          row.innerHTML =
-            '<img src="' + product.image + '" alt="' + product.name + '">' +
-            '<div class="cart-item-info">' +
-              '<div class="cart-item-name">' + product.name + '</div>' +
-              '<div class="cart-item-meta">₹' + product.price.toLocaleString("en-IN") + '</div>' +
-              '<div class="cart-item-row">' +
-                '<a class="cart-item-remove" style="text-decoration:none;" href="product.html?id=' + id + '">View</a>' +
-                '<button class="cart-item-remove" onclick="removeWishlistItem(\'' + id + '\')">Remove</button>' +
-              '</div>' +
-            '</div>';
-          container.appendChild(row);
-        });
-      }
-    }
-
-    function removeCartItem(index) {
-      const cart = Store.getCart();
-      cart.splice(index, 1);
-      Store.saveCart(cart);
-      updateBadges();
-      renderDrawer();
-    }
-
-    function removeWishlistItem(id) {
-      const wishlist = Store.getWishlist().filter(w => w !== id);
-      Store.saveWishlist(wishlist);
-      updateBadges();
-      renderDrawer();
-    }
-
-    function checkoutOnWhatsApp() {
-      const cart = Store.getCart();
-      if (cart.length === 0) { showToast("Your bag is empty"); return; }
-
-      let total = 0;
-      let lines = "Hello RYANTO!%0A%0AI want to order:%0A";
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        lines += "• " + encodeURIComponent(item.name) +
-          (item.size ? " (Size " + item.size + ")" : "") +
-          (item.color ? " (" + item.color + ")" : "") +
-          " x" + item.qty + " — ₹" + (item.price * item.qty).toLocaleString("en-IN") + "%0A";
-      });
-      lines += "%0ATotal: ₹" + total.toLocaleString("en-IN") + "%0A%0APlease confirm availability and delivery details.";
-
-      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + lines, "_blank");
-    }
-
-    function quickWhatsAppOrder(button) {
-      const card = button.closest(".product");
-      const name = card.querySelector(".product-name").textContent.trim();
-      const price = button.dataset.price;
-
-      const message =
-        "Hello RYANTO!%0A%0A" +
-        "I want to order:%0A" +
-        "Product: " + encodeURIComponent(name) + "%0A" +
-        "Price: ₹" + encodeURIComponent(price) + "%0A" +
-        "Quantity: 1%0A%0A" +
-        "Please confirm availability.";
-
-      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("ryanto_theme", "light");
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("ryanto_theme", "dark");
-      }
-    }
-
-    document.getElementById("copyrightLine").textContent =
-      "© " + new Date().getFullYear() + " RYANTO — Fashion That Moves With You.";
-
-    const backToTop = document.getElementById("backToTop");
-    window.addEventListener("scroll", () => {
-      backToTop.classList.toggle("visible", window.scrollY > 600);
-    });
-
-    document.addEventListener("DOMContentLoaded", updateBadges);
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeDrawer();
-    });
-
-    function toggleMenu() {
-      const nav = document.getElementById("desktopNav");
-      const btn = document.querySelector(".mobile-menu");
-
-      if (nav.style.display === "flex") {
-        nav.style.display = "";
-        btn.setAttribute("aria-expanded", "false");
-      } else {
-        nav.style.display = "flex";
-        nav.style.position = "absolute";
-        nav.style.top = "65px";
-        nav.style.left = "0";
-        nav.style.right = "0";
-        nav.style.background = "#f4f3ef";
-        nav.style.padding = "20px 6%";
-        nav.style.flexDirection = "column";
-        nav.style.alignItems = "flex-start";
-        nav.style.zIndex = "30";
-        btn.setAttribute("aria-expanded", "true");
-      }
-    }
-  </script>
-
-</body>
-</html>
+\<!DOCTYPE html>
+\<html lang="en">
+\<head>
+&#x20; \<script>
+&#x20;   (function () {
+&#x20;     var saved = localStorage.getItem("ryanto_theme");
+&#x20;     var theme = saved || (window\.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+&#x20;     if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+&#x20;   })();
+&#x20; \</script>
+&#x20; \<meta charset="UTF-8" />
+&#x20; \<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+&#x20; \<title>RYANTO — Fashion That Moves With You\</title>
+&#x20; \<meta name="description" content="RYANTO — modern, minimal fashion essentials for men and women. Shop new-season tees, shirts and dresses with fast delivery and easy 15-day returns.">
+&#x20; \<meta name="theme-color" content="#00000">
+&#x20; \<meta name="referrer" content="strict-origin-when-cross-origin">
+&#x20; \<link rel="canonical" href="[https://www.ryanto.example/](https://www.ryanto.example/)">
+
+&#x20; \<!-- Open Graph -->
+&#x20; \<meta property="og:type" content="website">
+&#x20; \<meta property="og:site_name" content="RYANTO">
+&#x20; \<meta property="og:title" content="RYANTO — Fashion That Moves With You">
+&#x20; \<meta property="og:description" content="Modern, minimal fashion essentials for men and women. New season, fast delivery, easy returns.">
+&#x20; \<meta property="og:image" content="[https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80](https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format\&fit=crop\&w=1200\&q=80)">
+&#x20; \<meta property="og:url" content="[https://www.ryanto.example/](https://www.ryanto.example/)">
+
+&#x20; \<!-- Twitter -->
+&#x20; \<meta name="twitter:card" content="summary_large_image">
+&#x20; \<meta name="twitter:title" content="RYANTO — Fashion That Moves With You">
+&#x20; \<meta name="twitter:description" content="Modern, minimal fashion essentials for men and women.">
+&#x20; \<meta name="twitter:image" content="[https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80](https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format\&fit=crop\&w=1200\&q=80)">
+
+&#x20; \<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090909'/%3E%3Ctext x='16' y='22' font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='800' fill='%23f4f3ef' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+&#x20; \<!-- Google Font -->
+&#x20; \<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+&#x20; \<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+&#x20; \<link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800\&family=Manrope:wght@400;500;600;700;800\&display=swap)" rel="stylesheet">
+
+&#x20; \<style>
+&#x20;   :root {
+&#x20;     \--black: #090909;
+&#x20;     \--white: #f4f3ef;
+&#x20;     \--soft: #e9e8e4;
+&#x20;     \--muted: #747474;
+&#x20;     \--border: #d4d3ce;
+&#x20;     \--max: 1440px;
+&#x20;     \--surface: #fff;
+&#x20;     \--surface-2: #ddd;
+&#x20;     color-scheme: light;
+&#x20;   }
+
+&#x20;   [data-theme="dark"] {
+&#x20;     \--black: #f4f3ef;
+&#x20;     \--white: #121212;
+&#x20;     \--soft: #1c1c1c;
+&#x20;     \--muted: #a3a3a3;
+&#x20;     \--border: #2e2e2e;
+&#x20;     \--surface: #1a1a1a;
+&#x20;     \--surface-2: #2a2a2a;
+&#x20;     color-scheme: dark;
+&#x20;   }
+
+&#x20;   .theme-toggle {
+&#x20;     background: none; border: 1px solid var(--border); border-radius: 50%;
+&#x20;     width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer;
+&#x20;     color: var(--black); flex: 0 0 auto;
+&#x20;   }
+&#x20;   .theme-toggle svg { width: 16px; height: 16px; }
+&#x20;   .theme-toggle .icon-moon { display: none; }
+&#x20;   [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+&#x20;   [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+&#x20;   .back-to-top {
+&#x20;     position: fixed; bottom: 24px; right: 24px; z-index: 90;
+&#x20;     width: 44px; height: 44px; border-radius: 50%; border: 0;
+&#x20;     background: var(--black); color: var(--white); cursor: pointer;
+&#x20;     display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+&#x20;     opacity: 0; pointer-events: none; transform: translateY(10px);
+&#x20;     transition: opacity .25s ease, transform .25s ease;
+&#x20;   }
+&#x20;   .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+&#x20;   .back-to-top svg { width: 18px; height: 18px; }
+
+&#x20;   @media print {
+&#x20;     .topbar, header, .cart-overlay, .cart-drawer, .toast-container,
+&#x20;     .back-to-top, .hero-buttons, .skip-link, footer .footer-inner > div:last-child { display: none !important; }
+&#x20;     body { background: #fff; color: #000; }
+&#x20;     a { text-decoration: underline; }
+&#x20;   }
+
+&#x20;   \* {
+&#x20;     box-sizing: border-box;
+&#x20;     margin: 0;
+&#x20;     padding: 0;
+&#x20;   }
+
+&#x20;   html {
+&#x20;     scroll-behavior: smooth;
+&#x20;   }
+
+&#x20;   body {
+&#x20;     font-family: "Inter", Arial, sans-serif;
+&#x20;     background: var(--white);
+&#x20;     color: var(--black);
+&#x20;     -webkit-user-select: none;
+&#x20;     -webkit-touch-callout: none;
+&#x20;     user-select: none;
+&#x20;   }
+
+&#x20;   p, .product-description, #detailsText, .description-box {
+&#x20;     -webkit-user-select: text;
+&#x20;     user-select: text;
+&#x20;   }
+
+&#x20;   a {
+&#x20;     color: inherit;
+&#x20;     text-decoration: none;
+&#x20;   }
+
+&#x20;   button {
+&#x20;     font: inherit;
+&#x20;   }
+
+&#x20;   img {
+&#x20;     display: block;
+&#x20;     width: 100%;
+&#x20;   }
+
+&#x20;   :focus-visible {
+&#x20;     outline: 2px solid #090909;
+&#x20;     outline-offset: 3px;
+&#x20;   }
+
+&#x20;   .skip-link {
+&#x20;     position: absolute;
+&#x20;     left: 10px;
+&#x20;     top: -60px;
+&#x20;     background: #090909;
+&#x20;     color: #fff;
+&#x20;     padding: 12px 18px;
+&#x20;     font-size: 11px;
+&#x20;     text-transform: uppercase;
+&#x20;     font-weight: 700;
+&#x20;     z-index: 999;
+&#x20;     transition: top .2s ease;
+&#x20;   }
+
+&#x20;   .skip-link:focus {
+&#x20;     top: 10px;
+&#x20;   }
+
+&#x20;   .sr-only {
+&#x20;     position: absolute;
+&#x20;     width: 1px;
+&#x20;     height: 1px;
+&#x20;     padding: 0;
+&#x20;     margin: -1px;
+&#x20;     overflow: hidden;
+&#x20;     clip: rect(0, 0, 0, 0);
+&#x20;     white-space: nowrap;
+&#x20;     border: 0;
+&#x20;   }
+
+&#x20;   /\* ---------- TOP BAR ---------- \*/
+&#x20;   .topbar {
+&#x20;     height: 28px;
+&#x20;     background: #050505;
+&#x20;     color: #fff;
+&#x20;     display: flex;
+&#x20;     justify-content: space-between;
+&#x20;     align-items: center;
+&#x20;     padding: 0 5%;
+&#x20;     font-size: 8px;
+&#x20;     letter-spacing: .04em;
+&#x20;     text-transform: uppercase;
+&#x20;   }
+
+&#x20;   .top-links {
+&#x20;     display: flex;
+&#x20;     gap: 18px;
+&#x20;   }
+
+&#x20;   /\* ---------- HEADER ---------- \*/
+&#x20;   header {
+&#x20;     background: var(--white);
+&#x20;     position: relative;
+&#x20;     z-index: 20;
+&#x20;   }
+
+&#x20;   .nav {
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     min-height: 82px;
+&#x20;     padding: 0 5%;
+&#x20;     display: grid;
+&#x20;     grid-template-columns: 1fr auto 1fr;
+&#x20;     align-items: center;
+&#x20;     gap: 25px;
+&#x20;   }
+
+&#x20;   .nav-left,
+&#x20;   .nav-right {
+&#x20;     display: flex;
+&#x20;     align-items: center;
+&#x20;   }
+
+&#x20;   .nav-left {
+&#x20;     gap: 30px;
+&#x20;   }
+
+&#x20;   .nav-right {
+&#x20;     justify-content: flex-end;
+&#x20;     gap: 22px;
+&#x20;   }
+
+&#x20;   .nav-link {
+&#x20;     font-size: 11px;
+&#x20;     font-weight: 600;
+&#x20;     text-transform: uppercase;
+&#x20;     letter-spacing: .04em;
+&#x20;     transition: opacity .2s ease;
+&#x20;   }
+
+&#x20;   .nav-link:hover {
+&#x20;     opacity: .5;
+&#x20;   }
+
+&#x20;   .logo {
+&#x20;     font-family: "Manrope", sans-serif;
+&#x20;     font-size: 31px;
+&#x20;     font-weight: 800;
+&#x20;     letter-spacing: .12em;
+&#x20;     line-height: 1;
+&#x20;   }
+
+&#x20;   header .logo, .hero-word { color: #000000; }
+
+.nav-action {
+&#x20;     display: flex;
+&#x20;     align-items: center;
+&#x20;     gap: 7px;
+&#x20;     font-size: 10px;
+&#x20;     text-transform: uppercase;
+&#x20;     cursor: pointer;
+&#x20;     white-space: nowrap;
+&#x20;   }
+
+&#x20;   .nav-action svg {
+&#x20;     width: 18px;
+&#x20;     height: 18px;
+&#x20;     stroke-width: 1.4;
+&#x20;   }
+
+&#x20;   .mobile-menu {
+&#x20;     display: none;
+&#x20;     border: 0;
+&#x20;     background: transparent;
+&#x20;     cursor: pointer;
+&#x20;   }
+
+&#x20;   /\* ---------- HERO ---------- \*/
+&#x20;   .hero {
+&#x20;     position: relative;
+&#x20;     min-height: 610px;
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     overflow: hidden;
+&#x20;     background: #deddd9;
+&#x20;     display: flex;
+&#x20;     align-items: center;
+&#x20;   }
+
+&#x20;   .hero-image {
+&#x20;     position: absolute;
+&#x20;     inset: 0;
+&#x20;     width: 100%;
+&#x20;     height: 100%;
+&#x20;     object-fit: cover;
+&#x20;     object-position: center;
+&#x20;     filter: grayscale(100%);
+&#x20;   }
+
+&#x20;   .hero::after {
+&#x20;     content: "";
+&#x20;     position: absolute;
+&#x20;     inset: 0;
+&#x20;     background: linear-gradient(90deg, rgba(232,231,227,.96) 0%, rgba(232,231,227,.3) 35%, rgba(232,231,227,0) 62%);
+&#x20;     pointer-events: none;
+&#x20;   }
+
+&#x20;   .hero-content {
+&#x20;     position: relative;
+&#x20;     z-index: 2;
+&#x20;     width: 100%;
+&#x20;     padding: 0 7%;
+&#x20;   }
+
+&#x20;   .eyebrow {
+&#x20;     font-size: 10px;
+&#x20;     line-height: 1.8;
+&#x20;     letter-spacing: .32em;
+&#x20;     text-transform: uppercase;
+&#x20;     font-weight: 500;
+&#x20;   }
+
+&#x20;   .hero-word {
+&#x20;     position: absolute;
+&#x20;     left: 6%;
+&#x20;     top: 50%;
+&#x20;     transform: translateY(-48%);
+&#x20;     font-size: clamp(100px, 17vw, 255px);
+&#x20;     font-weight: 800;
+&#x20;     line-height: .75;
+&#x20;     letter-spacing: -.09em;
+&#x20;     z-index: 1;
+&#x20;     pointer-events: none;
+&#x20;   }
+
+&#x20;   .hero-side {
+&#x20;     position: relative;
+&#x20;     z-index: 3;
+&#x20;     width: 190px;
+&#x20;     margin-top: -180px;
+&#x20;   }
+
+&#x20;   .hero-side .eyebrow {
+&#x20;     margin-bottom: 18px;
+&#x20;   }
+
+&#x20;   .hero-side p {
+&#x20;     width: 100px;
+&#x20;     height: 1px;
+&#x20;     background: #777;
+&#x20;     margin-bottom: 0;
+&#x20;   }
+
+&#x20;   .hero-buttons {
+&#x20;     position: absolute;
+&#x20;     bottom: 52px;
+&#x20;     left: 7%;
+&#x20;     display: flex;
+&#x20;     gap: 18px;
+&#x20;     align-items: center;
+&#x20;     z-index: 4;
+&#x20;   }
+
+
+&#x20;   /\* WhatsApp ordering \*/
+&#x20;   .whatsapp-order {
+&#x20;     background: #111;
+&#x20;     color: #fff;
+&#x20;     border: 0;
+&#x20;     padding: 14px 20px;
+&#x20;     font-size: 10px;
+&#x20;     font-weight: 700;
+&#x20;     letter-spacing: .05em;
+&#x20;     text-transform: uppercase;
+&#x20;     cursor: pointer;
+&#x20;     display: inline-flex;
+&#x20;     align-items: center;
+&#x20;     gap: 8px;
+&#x20;   }
+&#x20;   .whatsapp-order:hover {
+&#x20;     opacity: .88;
+&#x20;     transform: translateY(-2px);
+&#x20;   }
+
+&#x20;   .btn {
+&#x20;     border: 0;
+&#x20;     background: #090909;
+&#x20;     color: #fff;
+&#x20;     padding: 14px 23px;
+&#x20;     font-size: 10px;
+&#x20;     font-weight: 700;
+&#x20;     letter-spacing: .05em;
+&#x20;     text-transform: uppercase;
+&#x20;     cursor: pointer;
+&#x20;     transition: transform .2s, background .2s;
+&#x20;   }
+
+&#x20;   .btn:hover {
+&#x20;     transform: translateY(-2px);
+&#x20;     background: #222;
+&#x20;   }
+
+&#x20;   .btn-outline {
+&#x20;     background: transparent;
+&#x20;     color: #111;
+&#x20;     padding: 14px 2px;
+&#x20;     border-bottom: 1px solid #111;
+&#x20;   }
+
+&#x20;   .collection-label {
+&#x20;     position: absolute;
+&#x20;     right: 7%;
+&#x20;     bottom: 56px;
+&#x20;     z-index: 4;
+&#x20;     font-size: 9px;
+&#x20;     line-height: 1.7;
+&#x20;     letter-spacing: .3em;
+&#x20;     text-transform: uppercase;
+&#x20;   }
+
+&#x20;   .collection-label::after {
+&#x20;     content: "";
+&#x20;     display: block;
+&#x20;     width: 28px;
+&#x20;     height: 1px;
+&#x20;     background: #111;
+&#x20;     margin-top: 10px;
+&#x20;   }
+
+&#x20;   /\* ---------- CATEGORY STRIP ---------- \*/
+&#x20;   .categories {
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     background: #0a0a0a;
+&#x20;     color: #fff;
+&#x20;     display: grid;
+&#x20;     grid-template-columns: repeat(3, 1fr);
+&#x20;     padding: 25px 5%;
+&#x20;     gap: 28px;
+&#x20;   }
+
+&#x20;   .category {
+&#x20;     display: grid;
+&#x20;     grid-template-columns: 70px 1fr;
+&#x20;     gap: 16px;
+&#x20;     align-items: center;
+&#x20;   }
+
+&#x20;   .category img {
+&#x20;     width: 70px;
+&#x20;     height: 95px;
+&#x20;     object-fit: cover;
+&#x20;     filter: grayscale(100%);
+&#x20;   }
+
+&#x20;   .category h3 {
+&#x20;     font-size: 13px;
+&#x20;     letter-spacing: .05em;
+&#x20;     margin-bottom: 8px;
+&#x20;     text-transform: uppercase;
+&#x20;   }
+
+&#x20;   .category p {
+&#x20;     font-size: 10px;
+&#x20;     color: #aaa;
+&#x20;     margin-bottom: 12px;
+&#x20;     line-height: 1.5;
+&#x20;   }
+
+&#x20;   .category a {
+&#x20;     font-size: 9px;
+&#x20;     font-weight: 700;
+&#x20;     text-transform: uppercase;
+&#x20;     border-bottom: 1px solid #fff;
+&#x20;     padding-bottom: 3px;
+&#x20;   }
+
+&#x20;   /\* ---------- NEW SEASON ---------- \*/
+&#x20;   .season {
+&#x20;     max-width: var(--max);
+&#x20;     min-height: 390px;
+&#x20;     margin: auto;
+&#x20;     display: grid;
+&#x20;     grid-template-columns: 40% 60%;
+&#x20;     overflow: hidden;
+&#x20;     background: #d8d7d3;
+&#x20;   }
+
+&#x20;   .season-copy {
+&#x20;     padding: 70px 7%;
+&#x20;     display: flex;
+&#x20;     flex-direction: column;
+&#x20;     justify-content: center;
+&#x20;   }
+
+&#x20;   .season-copy h2 {
+&#x20;     font-size: clamp(42px, 5vw, 72px);
+&#x20;     line-height: .92;
+&#x20;     letter-spacing: -.05em;
+&#x20;     margin: 20px 0;
+&#x20;     text-transform: uppercase;
+&#x20;   }
+
+&#x20;   .season-copy p {
+&#x20;     max-width: 220px;
+&#x20;     font-size: 12px;
+&#x20;     line-height: 1.7;
+&#x20;     margin-bottom: 28px;
+&#x20;   }
+
+&#x20;   .season-image {
+&#x20;     height: 390px;
+&#x20;     object-fit: cover;
+&#x20;     object-position: center 25%;
+&#x20;     filter: grayscale(100%);
+&#x20;   }
+
+&#x20;   /\* ---------- TRUST STRIP ---------- \*/
+&#x20;   .trust {
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     padding: 37px 5%;
+&#x20;     display: grid;
+&#x20;     grid-template-columns: repeat(4, 1fr);
+&#x20;     gap: 25px;
+&#x20;     border-bottom: 1px solid var(--border);
+&#x20;   }
+
+&#x20;   .trust-item {
+&#x20;     display: flex;
+&#x20;     align-items: center;
+&#x20;     gap: 13px;
+&#x20;   }
+
+&#x20;   .trust-icon {
+&#x20;     width: 28px;
+&#x20;     height: 28px;
+&#x20;     flex: 0 0 auto;
+&#x20;   }
+
+&#x20;   .trust h4 {
+&#x20;     font-size: 10px;
+&#x20;     text-transform: uppercase;
+&#x20;     margin-bottom: 5px;
+&#x20;   }
+
+&#x20;   .trust p {
+&#x20;     color: #6f6f6f;
+&#x20;     font-size: 9px;
+&#x20;   }
+
+&#x20;   /\* ---------- PRODUCTS ---------- \*/
+&#x20;   .women-products { border-top: 1px solid var(--border); margin-top: 10px; }
+
+
+&#x20;   /\* RYANTO: black background for For Him / For Her product sections \*/
+&#x20;   \#men-products,
+&#x20;   \#women-products {
+&#x20;     background: #090909;
+&#x20;     color: #fff;
+&#x20;     padding-left: 5%;
+&#x20;     padding-right: 5%;
+&#x20;     padding-bottom: 55px;
+&#x20;   }
+
+&#x20;   \#men-products .eyebrow,
+&#x20;   \#women-products .eyebrow {
+&#x20;     color: #aaa;
+&#x20;   }
+
+&#x20;   \#men-products .view-all,
+&#x20;   \#women-products .view-all {
+&#x20;     color: #fff;
+&#x20;     border-bottom-color: #fff;
+&#x20;   }
+
+&#x20;   \#men-products .product-name,
+&#x20;   \#women-products .product-name {
+&#x20;     color: #fff;
+&#x20;   }
+
+&#x20;   \#men-products .product-price,
+&#x20;   \#women-products .product-price {
+&#x20;     color: #aaa;
+&#x20;   }
+
+&#x20;   \#men-products .heart,
+&#x20;   \#women-products .heart {
+&#x20;     background: rgba(255,255,255,.85);
+&#x20;     color: #090909;
+&#x20;   }
+
+&#x20;   .products-section {
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     padding: 55px 5% 90px;
+&#x20;   }
+
+&#x20;   .section-heading {
+&#x20;     display: flex;
+&#x20;     justify-content: space-between;
+&#x20;     align-items: center;
+&#x20;     margin-bottom: 25px;
+&#x20;   }
+
+&#x20;   .section-heading h2 {
+&#x20;     font-size: 19px;
+&#x20;     letter-spacing: .03em;
+&#x20;     text-transform: uppercase;
+&#x20;   }
+
+&#x20;   .view-all {
+&#x20;     font-size: 9px;
+&#x20;     text-transform: uppercase;
+&#x20;     font-weight: 700;
+&#x20;     border-bottom: 1px solid #111;
+&#x20;     padding-bottom: 4px;
+&#x20;   }
+
+&#x20;   .products {
+&#x20;     display: grid;
+&#x20;     grid-template-columns: repeat(4, 1fr);
+&#x20;     gap: 18px;
+&#x20;   }
+
+&#x20;   .product {
+&#x20;     position: relative;
+&#x20;     cursor: pointer;
+&#x20;   }
+
+&#x20;   .product-image {
+&#x20;     position: relative;
+&#x20;     overflow: hidden;
+&#x20;     background: var(--surface-2);
+&#x20;     aspect-ratio: .77;
+&#x20;   }
+
+&#x20;   .product-image img {
+&#x20;     height: 100%;
+&#x20;     object-fit: cover;
+&#x20;     filter: grayscale(30%);
+&#x20;     transition: transform .5s ease;
+&#x20;   }
+
+&#x20;   .product:hover .product-image img {
+&#x20;     transform: scale(1.04);
+&#x20;   }
+
+&#x20;   .heart {
+&#x20;     position: absolute;
+&#x20;     right: 10px;
+&#x20;     top: 10px;
+&#x20;     width: 30px;
+&#x20;     height: 30px;
+&#x20;     border: 0;
+&#x20;     border-radius: 50%;
+&#x20;     background: rgba(255,255,255,.75);
+&#x20;     display: grid;
+&#x20;     place-items: center;
+&#x20;     cursor: pointer;
+&#x20;     z-index: 2;
+&#x20;   }
+
+&#x20;   .heart svg {
+&#x20;     width: 15px;
+&#x20;     height: 15px;
+&#x20;   }
+
+&#x20;   .product-info {
+&#x20;     padding: 13px 2px;
+&#x20;   }
+
+&#x20;   .product-name {
+&#x20;     font-size: 11px;
+&#x20;     font-weight: 600;
+&#x20;     text-transform: uppercase;
+&#x20;     margin-bottom: 6px;
+&#x20;   }
+
+&#x20;   .product-price {
+&#x20;     font-size: 10px;
+&#x20;     color: #666;
+&#x20;     margin-bottom: 10px;
+&#x20;   }
+
+&#x20;   .product-link { display: block; color: inherit; text-decoration: none; }
+
+&#x20;   .product-image .product-link {
+&#x20;     position: absolute;
+&#x20;     inset: 0;
+&#x20;     display: block;
+&#x20;   }
+
+&#x20;   .product-actions { display: flex; flex-direction: column; gap: 6px; }
+
+&#x20;   .add-to-bag {
+&#x20;     background: transparent;
+&#x20;     color: #111;
+&#x20;     border: 1px solid #111;
+&#x20;     padding: 11px 14px;
+&#x20;     font-size: 9px;
+&#x20;     font-weight: 700;
+&#x20;     letter-spacing: .04em;
+&#x20;     text-transform: uppercase;
+&#x20;     cursor: pointer;
+&#x20;     transition: background .2s, color .2s;
+&#x20;   }
+
+&#x20;   .add-to-bag:hover { background: #111; color: #fff; }
+
+&#x20;   \#men-products .add-to-bag,
+&#x20;   \#women-products .add-to-bag {
+&#x20;     border-color: #fff;
+&#x20;     color: #fff;
+&#x20;   }
+
+&#x20;   \#men-products .add-to-bag:hover,
+&#x20;   \#women-products .add-to-bag:hover {
+&#x20;     background: #fff;
+&#x20;     color: #090909;
+&#x20;   }
+
+&#x20;   .heart[aria-pressed="true"] svg { fill: currentColor; }
+
+&#x20;   /\* ---------- NAV ACTION BADGES ---------- \*/
+&#x20;   .nav-action { position: relative; }
+
+&#x20;   .cart-badge {
+&#x20;     position: absolute;
+&#x20;     top: -6px;
+&#x20;     right: -8px;
+&#x20;     background: #090909;
+&#x20;     color: #fff;
+&#x20;     font-size: 8px;
+&#x20;     font-weight: 700;
+&#x20;     min-width: 15px;
+&#x20;     height: 15px;
+&#x20;     border-radius: 50%;
+&#x20;     display: grid;
+&#x20;     place-items: center;
+&#x20;     padding: 0 2px;
+&#x20;   }
+
+&#x20;   /\* ---------- TOAST ---------- \*/
+&#x20;   .toast-container {
+&#x20;     position: fixed;
+&#x20;     bottom: 22px;
+&#x20;     left: 50%;
+&#x20;     transform: translateX(-50%);
+&#x20;     z-index: 120;
+&#x20;     display: flex;
+&#x20;     flex-direction: column;
+&#x20;     gap: 8px;
+&#x20;     align-items: center;
+&#x20;     pointer-events: none;
+&#x20;   }
+
+&#x20;   .toast {
+&#x20;     background: #090909;
+&#x20;     color: #fff;
+&#x20;     padding: 13px 22px;
+&#x20;     font-size: 11px;
+&#x20;     letter-spacing: .02em;
+&#x20;     border-radius: 3px;
+&#x20;     box-shadow: 0 8px 24px rgba(0,0,0,.25);
+&#x20;     animation: toastIn .25s ease, toastOut .3s ease 2.2s forwards;
+&#x20;     white-space: nowrap;
+&#x20;   }
+
+&#x20;   @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+&#x20;   @keyframes toastOut { to { opacity: 0; transform: translateY(6px); } }
+
+&#x20;   /\* ---------- CART DRAWER ---------- \*/
+&#x20;   .cart-overlay {
+&#x20;     position: fixed; inset: 0; background: rgba(0,0,0,.45);
+&#x20;     z-index: 98; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+&#x20;   }
+
+&#x20;   .cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+&#x20;   .cart-drawer {
+&#x20;     position: fixed; top: 0; right: 0; height: 100%;
+&#x20;     width: 400px; max-width: 92vw; background: var(--surface);
+&#x20;     z-index: 99; transform: translateX(100%);
+&#x20;     transition: transform .32s cubic-bezier(.4,0,.2,1);
+&#x20;     display: flex; flex-direction: column;
+&#x20;     box-shadow: -12px 0 40px rgba(0,0,0,.15);
+&#x20;   }
+
+&#x20;   .cart-drawer.open { transform: translateX(0); }
+
+&#x20;   .cart-header {
+&#x20;     padding: 22px 24px; display: flex; justify-content: space-between; align-items: center;
+&#x20;     border-bottom: 1px solid var(--border);
+&#x20;   }
+
+&#x20;   .cart-header h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+
+&#x20;   .cart-close {
+&#x20;     background: none; border: 0; cursor: pointer; font-size: 22px; line-height: 1; color: #111;
+&#x20;   }
+
+&#x20;   .cart-items { flex: 1; overflow-y: auto; padding: 6px 24px; }
+
+&#x20;   .cart-item {
+&#x20;     display: grid; grid-template-columns: 60px 1fr; gap: 14px;
+&#x20;     padding: 16px 0; border-bottom: 1px solid var(--border);
+&#x20;   }
+
+&#x20;   .cart-item img { width: 60px; height: 74px; object-fit: cover; }
+
+&#x20;   .cart-item-name { font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+&#x20;   .cart-item-meta { font-size: 10px; color: #777; margin-bottom: 8px; }
+
+&#x20;   .cart-item-row { display: flex; justify-content: space-between; align-items: center; }
+
+&#x20;   .cart-item-remove {
+&#x20;     font-size: 9px; text-transform: uppercase; font-weight: 700; letter-spacing: .04em;
+&#x20;     background: none; border: 0; cursor: pointer; color: #777; text-decoration: underline;
+&#x20;     text-underline-offset: 2px;
+&#x20;   }
+
+&#x20;   .cart-item-price { font-size: 11px; font-weight: 700; }
+
+&#x20;   .cart-empty { text-align: center; padding: 60px 10px; font-size: 12px; color: #777; }
+&#x20;   .cart-empty span { display: block; font-size: 30px; margin-bottom: 14px; }
+
+&#x20;   .cart-footer { padding: 20px 24px 24px; border-top: 1px solid var(--border); }
+
+&#x20;   .cart-subtotal {
+&#x20;     display: flex; justify-content: space-between; align-items: center;
+&#x20;     font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px;
+&#x20;   }
+
+&#x20;   .cart-checkout-note { font-size: 9px; color: #888; margin-top: 10px; text-align: center; }
+
+&#x20;   /\* ---------- FOOTER ---------- \*/
+&#x20;   footer {
+&#x20;     background: #080808;
+&#x20;     color: #fff;
+&#x20;     padding: 60px 5%;
+&#x20;   }
+
+&#x20;   .footer-inner {
+&#x20;     max-width: var(--max);
+&#x20;     margin: auto;
+&#x20;     display: grid;
+&#x20;     grid-template-columns: 2fr 1fr 1fr 1fr;
+&#x20;     gap: 50px;
+&#x20;   }
+
+&#x20;   footer .logo {
+&#x20;     font-size: 28px;
+&#x20;     margin-bottom: 18px;
+&#x20;   }
+
+&#x20;   footer p {
+&#x20;     color: #999;
+&#x20;     max-width: 270px;
+&#x20;     font-size: 11px;
+&#x20;     line-height: 1.7;
+&#x20;   }
+
+&#x20;   footer h4 {
+&#x20;     font-size: 10px;
+&#x20;     letter-spacing: .1em;
+&#x20;     text-transform: uppercase;
+&#x20;     margin-bottom: 18px;
+&#x20;   }
+
+&#x20;   footer li {
+&#x20;     list-style: none;
+&#x20;     margin-bottom: 11px;
+&#x20;   }
+
+&#x20;   footer li a {
+&#x20;     color: #999;
+&#x20;     font-size: 10px;
+&#x20;   }
+
+&#x20;   /\* ---------- RESPONSIVE ---------- \*/
+&#x20;   @media (max-width: 900px) {
+&#x20;     .nav {
+&#x20;       min-height: 65px;
+&#x20;     }
+
+&#x20;     .nav-left {
+&#x20;       display: none;
+&#x20;     }
+
+&#x20;     .nav {
+&#x20;       grid-template-columns: 35px 1fr auto;
+&#x20;     }
+
+&#x20;     .mobile-menu {
+&#x20;       display: block;
+&#x20;     }
+
+&#x20;     .logo {
+&#x20;       justify-self: center;
+&#x20;       font-size: 25px;
+&#x20;     }
+
+&#x20;     .nav-right .nav-action span:not(.cart-badge) {
+&#x20;       position: absolute;
+&#x20;       width: 1px; height: 1px; padding: 0; margin: -1px;
+&#x20;       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+&#x20;     }
+
+&#x20;     .nav-right {
+&#x20;       gap: 10px;
+&#x20;     }
+
+&#x20;     .hero {
+&#x20;       min-height: 570px;
+&#x20;     }
+
+&#x20;     .hero-word {
+&#x20;       font-size: 21vw;
+&#x20;       left: 4%;
+&#x20;     }
+
+&#x20;     .categories {
+&#x20;       grid-template-columns: 1fr;
+&#x20;     }
+
+&#x20;     .category {
+&#x20;       grid-template-columns: 75px 1fr;
+&#x20;     }
+
+&#x20;     .season {
+&#x20;       grid-template-columns: 1fr;
+&#x20;     }
+
+&#x20;     .season-copy {
+&#x20;       min-height: 300px;
+&#x20;     }
+
+&#x20;     .season-image {
+&#x20;       height: 430px;
+&#x20;     }
+
+&#x20;     .trust {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;     }
+
+&#x20;     .products {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;     }
+
+&#x20;     .footer-inner {
+&#x20;       grid-template-columns: 1fr 1fr;
+&#x20;     }
+&#x20;   }
+
+&#x20;   @media (max-width: 560px) {
+&#x20;     .topbar {
+&#x20;       justify-content: center;
+&#x20;       height: 25px;
+&#x20;     }
+
+&#x20;     .topbar .top-links {
+&#x20;       display: none;
+&#x20;     }
+
+&#x20;     .hero {
+&#x20;       min-height: 540px;
+&#x20;     }
+
+&#x20;     .hero-content {
+&#x20;       padding: 35px 6%;
+&#x20;       align-self: flex-start;
+&#x20;       margin-top: 55px;
+&#x20;     }
+
+&#x20;     .hero-side {
+&#x20;       margin-top: 0;
+&#x20;     }
+
+&#x20;     .hero-word {
+&#x20;       top: 50%;
+&#x20;       font-size: 25vw;
+&#x20;     }
+
+&#x20;     .hero-buttons {
+&#x20;       left: 6%;
+&#x20;       bottom: 30px;
+&#x20;     }
+
+&#x20;     .collection-label {
+&#x20;       right: 6%;
+&#x20;       bottom: 30px;
+&#x20;     }
+
+&#x20;     .trust {
+&#x20;       grid-template-columns: 1fr 1fr;
+&#x20;       gap: 25px 12px;
+&#x20;     }
+
+&#x20;     .trust-item {
+&#x20;       align-items: flex-start;
+&#x20;     }
+
+&#x20;     .trust p {
+&#x20;       line-height: 1.4;
+&#x20;     }
+
+&#x20;     .products-section {
+&#x20;       padding-top: 40px;
+&#x20;     }
+
+&#x20;     .products {
+&#x20;       gap: 10px;
+&#x20;     }
+
+&#x20;     .footer-inner {
+&#x20;       grid-template-columns: 1fr;
+&#x20;     }
+&#x20;   }
+&#x20; \</style>
+\</head>
+
+\<body>
+&#x20; \<a class="skip-link" href="#main">Skip to content\</a>
+&#x20; \<!-- =========================================================
+&#x20;      BUSINESS CUSTOMIZATION GUIDE
+&#x20;      Search this file for these labels to quickly customize:
+&#x20;      [CHANGE BUSINESS NAME]   = replace RYANTO with your brand
+&#x20;      [CHANGE TAGLINE]         = change the main brand message
+&#x20;      [CHANGE PRICE]           = change product prices
+&#x20;      [CHANGE IMAGE]           = replace product/hero image URLs
+&#x20;      [ADD PRODUCT]            = duplicate a product card
+&#x20;      [CHANGE CATEGORY]        = change Men/Women/Kids
+&#x20;      [CHANGE DELIVERY]        = change delivery text
+&#x20;      Product details are stored in product.html.
+&#x20;      \========================================================= -->
+
+
+&#x20; \<!-- TOP BAR -->
+&#x20; \<div class="topbar">
+&#x20;   \<span>Free delivery on orders above ₹999\</span>
+&#x20;   \<div class="top-links">
+&#x20;     \<a href="#">Download App\</a>
+&#x20;     \<a href="#">Track Order\</a>
+&#x20;     \<a href="#">Help\</a>
+&#x20;   \</div>
+&#x20; \</div>
+
+&#x20; \<!-- HEADER -->
+&#x20; \<header>
+&#x20;   \<nav class="nav">
+&#x20;     \<button class="mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="desktopNav" onclick="toggleMenu()">
+&#x20;       \<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+&#x20;         \<path d="M3 6h18M3 12h18M3 18h18"/>
+&#x20;       \</svg>
+&#x20;     \</button>
+
+&#x20;     \<div class="nav-left" id="desktopNav">
+&#x20;       \<a class="nav-link" href="#men">Men\</a>
+&#x20;       \<a class="nav-link" href="#women">Women\</a>
+&#x20;       \<a class="nav-link" href="#kids">Kids\</a>
+&#x20;       \<a class="nav-link" href="#">Beauty\</a>
+&#x20;     \</div>
+
+&#x20;     \<a href="#" class="logo">RYANTO\</a>
+
+&#x20;     \<div class="nav-right">
+&#x20;       \<a class="nav-action" href="#products" aria-label="Search products">
+&#x20;         \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<circle cx="11" cy="11" r="7">\</circle>
+&#x20;           \<path d="m20 20-4-4">\</path>
+&#x20;         \</svg>
+&#x20;         \<span>Search\</span>
+&#x20;       \</a>
+
+&#x20;       \<a class="nav-action" href="#" aria-label="Account login">
+&#x20;         \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<circle cx="12" cy="8" r="4">\</circle>
+&#x20;           \<path d="M4 21c.7-4 3.2-6 8-6s7.3 2 8 6">\</path>
+&#x20;         \</svg>
+&#x20;         \<span>Login\</span>
+&#x20;       \</a>
+
+&#x20;       \<button class="nav-action" style="background:none;border:0;cursor:pointer;" aria-label="View wishlist" onclick="openDrawer('wishlist')">
+&#x20;         \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z">\</path>
+&#x20;         \</svg>
+&#x20;         \<span>Wishlist\</span>
+&#x20;         \<span class="cart-badge" id="wishlistCount" hidden>0\</span>
+&#x20;       \</button>
+
+&#x20;       \<button class="nav-action" style="background:none;border:0;cursor:pointer;" aria-label="Open shopping cart" onclick="openCart()">
+&#x20;         \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<path d="M5 8h14l-1 12H6L5 8Z">\</path>
+&#x20;           \<path d="M9 8V6a3 3 0 0 1 6 0v2">\</path>
+&#x20;         \</svg>
+&#x20;         \<span>Cart\</span>
+&#x20;         \<span class="cart-badge" id="cartCount" aria-live="polite">0\</span>
+&#x20;       \</button>
+
+&#x20;       \<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+&#x20;         \<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<circle cx="12" cy="12" r="4">\</circle>
+&#x20;           \<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4">\</path>
+&#x20;         \</svg>
+&#x20;         \<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+&#x20;           \<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z">\</path>
+&#x20;         \</svg>
+&#x20;       \</button>
+&#x20;     \</div>
+&#x20;   \</nav>
+&#x20; \</header>
+
+&#x20; \<!-- HERO -->
+&#x20; \<main id="main">
+&#x20;   \<section class="hero">
+&#x20;     \<!-- Replace this image URL with your own hero image -->
+&#x20;     \<img
+&#x20;       class="hero-image"
+&#x20;       src="[https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format\&fit=crop\&w=1800\&q=85)"
+&#x20;       alt="Fashion model wearing RYANTO's new season collection"
+&#x20;       fetchpriority="high"
+&#x20;       decoding="async"
+&#x20;     />
+
+&#x20;     \<div class="hero-word">RYANTO\</div>
+
+&#x20;     \<div class="hero-content">
+&#x20;       \<div class="hero-side">
+&#x20;         \<div class="eyebrow">Fashion\<br>That Moves\<br>With You.\</div>
+&#x20;         \<p>\</p>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="hero-buttons">
+&#x20;       \<a class="btn" href="#products">Shop Now\</a>
+&#x20;       \<a class="btn btn-outline" href="#season">Explore New In\</a>
+&#x20;     \</div>
+
+&#x20;     \<div class="collection-label">
+&#x20;       New\<br>Collection\<br>2024
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- CATEGORIES -->
+&#x20;   \<section class="categories">
+&#x20;     \<div class="category" id="men">
+&#x20;       \<img src="[https://images.unsplash.com/photo-1506629905607-d9e29b7f9c08?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1506629905607-d9e29b7f9c08?auto=format\&fit=crop\&w=500\&q=80)" alt="Men" loading="lazy" decoding="async">
+&#x20;       \<div>
+&#x20;         \<h3>Men\</h3>
+&#x20;         \<p>Elevated everyday essentials.\</p>
+&#x20;         \<a href="#men-products">Shop Men →\</a>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="category" id="women">
+&#x20;       \<img src="[https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format\&fit=crop\&w=500\&q=80)" alt="Women" loading="lazy" decoding="async">
+&#x20;       \<div>
+&#x20;         \<h3>Women\</h3>
+&#x20;         \<p>Effortless style for every you.\</p>
+&#x20;         \<a href="#women-products">Shop Women →\</a>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="category" id="kids">
+&#x20;       \<img src="[https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=500&q=80](https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format\&fit=crop\&w=500\&q=80)" alt="Kids" loading="lazy" decoding="async">
+&#x20;       \<div>
+&#x20;         \<h3>Kids\</h3>
+&#x20;         \<p>Comfort meets cool everyday.\</p>
+&#x20;         \<a href="#products">Shop Kids →\</a>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- NEW SEASON -->
+&#x20;   \<section class="season" id="season">
+&#x20;     \<div class="season-copy">
+&#x20;       \<div class="eyebrow">New Season\</div>
+&#x20;       \<h2>New\<br>Vibes\</h2>
+&#x20;       \<p>Discover everything new and now.\</p>
+&#x20;       \<div>
+&#x20;         \<a href="#products" class="btn">Explore Collection\</a>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<img
+&#x20;       class="season-image"
+&#x20;       src="[https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85](https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format\&fit=crop\&w=1400\&q=85)"
+&#x20;       alt="New season fashion"
+&#x20;       loading="lazy"
+&#x20;       decoding="async"
+&#x20;     \>
+&#x20;   \</section>
+
+&#x20;   \<!-- TRUST -->
+&#x20;   \<section class="trust">
+&#x20;     \<div class="trust-item">
+&#x20;       \<svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+&#x20;         \<path d="M3 9h17v14H3zM20 14h5l4 4v5h-9z">\</path>
+&#x20;         \<circle cx="9" cy="25" r="2.5">\</circle>
+&#x20;         \<circle cx="25" cy="25" r="2.5">\</circle>
+&#x20;       \</svg>
+&#x20;       \<div>
+&#x20;         \<h4>Fast Delivery\</h4>
+&#x20;         \<p>Quick & safe delivery\</p>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="trust-item">
+&#x20;       \<svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+&#x20;         \<path d="M4 8 16 3l12 5-12 5L4 8Z">\</path>
+&#x20;         \<path d="M4 8v15l12 6 12-6V8M16 13v16">\</path>
+&#x20;       \</svg>
+&#x20;       \<div>
+&#x20;         \<h4>Easy Returns\</h4>
+&#x20;         \<p>Within 15 days\</p>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="trust-item">
+&#x20;       \<svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+&#x20;         \<circle cx="16" cy="16" r="12">\</circle>
+&#x20;         \<path d="m11 16 3 3 7-7">\</path>
+&#x20;       \</svg>
+&#x20;       \<div>
+&#x20;         \<h4>Quality Assured\</h4>
+&#x20;         \<p>Best fashion, best quality\</p>
+&#x20;       \</div>
+&#x20;     \</div>
+
+&#x20;     \<div class="trust-item">
+&#x20;       \<svg class="trust-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor">
+&#x20;         \<rect x="7" y="13" width="18" height="15" rx="2">\</rect>
+&#x20;         \<path d="M11 13V9a5 5 0 0 1 10 0v4">\</path>
+&#x20;       \</svg>
+&#x20;       \<div>
+&#x20;         \<h4>Secure Payment\</h4>
+&#x20;         \<p>100% secure checkout\</p>
+&#x20;       \</div>
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- FOR HIM PRODUCTS: copy a product card below to add another -->
+&#x20;   \<section class="products-section" id="men-products">
+&#x20;     \<div class="section-heading">\<div>\<div class="eyebrow">For Him\</div>\<h2>Men's Collection\</h2>\</div>\<a href="#men-products" class="view-all">View All\</a>\</div>
+&#x20;     \<div class="products">
+&#x20;       \<article class="product" data-id="classic-black-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=classic-black-tee" aria-label="View Classic Black Tee">
+&#x20;             \<img src="images/1.jpg" alt="Classic Black Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="classic-black-tee" onclick="toggleHeart(this)" aria-label="Add Classic Black Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=classic-black-tee">\<div class="product-name">Classic Black Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,299\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="classic-black-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="classic-black-tee" data-price="1,299" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 2-->
+&#x20;       \<article class="product" data-id="oversized-essential-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=oversized-essential-tee" aria-label="View Oversized Essential Tee">
+&#x20;             \<img src="images/2.jpg" alt="Oversized Essential Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="oversized-essential-tee" onclick="toggleHeart(this)" aria-label="Add Oversized Essential Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=oversized-essential-tee">\<div class="product-name">Oversized Essential Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,499\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="oversized-essential-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="oversized-essential-tee" data-price="1,499" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 3-->
+&#x20;       \<article class="product" data-id="relaxed-graphic-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
+&#x20;             \<img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee">\<div class="product-name">Relaxed Graphic Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,799\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 4-->
+&#x20;       \<article class="product" data-id="minimal-cotton-shirt">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=minimal-cotton-shirt" aria-label="View Minimal Cotton Shirt">
+&#x20;             \<img src="images/4.jpg" alt="Minimal Cotton Shirt" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="minimal-cotton-shirt" onclick="toggleHeart(this)" aria-label="Add Minimal Cotton Shirt to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=minimal-cotton-shirt">\<div class="product-name">Minimal Cotton Shirt\</div>\</a>
+&#x20;           \<div class="product-price">₹2,499\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="minimal-cotton-shirt" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="minimal-cotton-shirt" data-price="2,499" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 5-->
+&#x20;       \<article class="product" data-id="relaxed-graphic-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
+&#x20;             \<img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee">\<div class="product-name">Relaxed Graphic Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,799\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 6-->
+&#x20;       \<article class="product" data-id="relaxed-graphic-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
+&#x20;             \<img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee">\<div class="product-name">Relaxed Graphic Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,799\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 7-->
+&#x20;       \<article class="product" data-id="relaxed-graphic-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee" aria-label="View Relaxed Graphic Tee">
+&#x20;             \<img src="images/5.jpg" alt="Relaxed Graphic Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="relaxed-graphic-tee" onclick="toggleHeart(this)" aria-label="Add Relaxed Graphic Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=relaxed-graphic-tee">\<div class="product-name">Relaxed Graphic Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,799\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="relaxed-graphic-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="relaxed-graphic-tee" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS 8-->
+&#x20;       \<article class="product" data-id="track-jacket">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=track-jacket" aria-label="View Track Jacket">
+&#x20;             \<img src="images/7.jpg" alt="Tracket Jacket" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="track-jacket" onclick="toggleHeart(this)" aria-label="Add Track Jacket to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=track-jacket">\<div class="product-name">Track Jacket\</div>\</a>
+&#x20;           \<div class="product-price">₹1,799\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="track-jacket" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="track-jacket" data-price="1,799" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<!-- FOR HIM PRODUCTS -->
+&#x20;     \</div>
+&#x20;   \</section>
+
+&#x20;   \<!-- FOR HER PRODUCTS: copy a product card below to add another -->
+&#x20;   \<section class="products-section" id="women-products">
+&#x20;     \<div class="section-heading">\<div>\<div class="eyebrow">For Her\</div>\<h2>Women's Collection\</h2>\</div>\<a href="#women-products" class="view-all">View All\</a>\</div>
+&#x20;     \<div class="products">
+&#x20;       \<article class="product" data-id="women-relaxed-top">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=women-relaxed-top" aria-label="View Women's Relaxed Top">
+&#x20;             \<img src="[https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=85](https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format\&fit=crop\&w=800\&q=85)" alt="Women's Relaxed Top" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="women-relaxed-top" onclick="toggleHeart(this)" aria-label="Add Women's Relaxed Top to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=women-relaxed-top">\<div class="product-name">Women's Relaxed Top\</div>\</a>
+&#x20;           \<div class="product-price">₹1,599\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="women-relaxed-top" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="women-relaxed-top" data-price="1,599" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<article class="product" data-id="women-minimal-dress">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=women-minimal-dress" aria-label="View Minimal Everyday Dress">
+&#x20;             \<img src="[https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85](https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format\&fit=crop\&w=800\&q=85)" alt="Minimal Everyday Dress" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="women-minimal-dress" onclick="toggleHeart(this)" aria-label="Add Minimal Everyday Dress to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=women-minimal-dress">\<div class="product-name">Minimal Everyday Dress\</div>\</a>
+&#x20;           \<div class="product-price">₹2,299\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="women-minimal-dress" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="women-minimal-dress" data-price="2,299" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<article class="product" data-id="women-oversized-shirt">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=women-oversized-shirt" aria-label="View Oversized Cotton Shirt">
+&#x20;             \<img src="[https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=85](https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format\&fit=crop\&w=800\&q=85)" alt="Oversized Cotton Shirt" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="women-oversized-shirt" onclick="toggleHeart(this)" aria-label="Add Oversized Cotton Shirt to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=women-oversized-shirt">\<div class="product-name">Oversized Cotton Shirt\</div>\</a>
+&#x20;           \<div class="product-price">₹2,099\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="women-oversized-shirt" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="women-oversized-shirt" data-price="2,099" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;       \<article class="product" data-id="women-casual-tee">
+&#x20;         \<div class="product-image">
+&#x20;           \<a class="product-link" href="product.html?id=women-casual-tee" aria-label="View Essential Women's Tee">
+&#x20;             \<img src="[https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=85](https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format\&fit=crop\&w=800\&q=85)" alt="Essential Women's Tee" loading="lazy" decoding="async">
+&#x20;           \</a>
+&#x20;           \<button class="heart" data-id="women-casual-tee" onclick="toggleHeart(this)" aria-label="Add Essential Women's Tee to wishlist" aria-pressed="false">
+&#x20;             \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M20.8 8.7c0 5.4-8.8 10.1-8.8 10.1S3.2 14.1 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>\</svg>
+&#x20;           \</button>
+&#x20;         \</div>
+&#x20;         \<div class="product-info">
+&#x20;           \<a class="product-link" href="product.html?id=women-casual-tee">\<div class="product-name">Essential Women's Tee\</div>\</a>
+&#x20;           \<div class="product-price">₹1,399\</div>
+&#x20;           \<div class="product-actions">
+&#x20;             \<button class="add-to-bag" data-id="women-casual-tee" onclick="quickAddToCart(this)">Add to Bag\</button>
+&#x20;             \<button class="whatsapp-order" data-id="women-casual-tee" data-price="1,399" onclick="quickWhatsAppOrder(this)">Order on WhatsApp\</button>
+&#x20;           \</div>
+&#x20;         \</div>
+&#x20;       \</article>
+&#x20;     \</div>
+&#x20;   \</section>
+&#x20; \</main>
+
+&#x20; \<!-- FOOTER -->
+&#x20; \<footer>
+&#x20;   \<div class="footer-inner">
+&#x20;     \<div>
+&#x20;       \<div class="logo">RYANTO\</div>
+&#x20;       \<p>Modern essentials designed for people who move with confidence. Fashion that moves with you.\</p>
+&#x20;     \</div>
+
+&#x20;     \<div>
+&#x20;       \<h4>Shop\</h4>
+&#x20;       \<ul>
+&#x20;         \<li>\<a href="#men">Men\</a>\</li>
+&#x20;         \<li>\<a href="#women">Women\</a>\</li>
+&#x20;         \<li>\<a href="#kids">Kids\</a>\</li>
+&#x20;         \<li>\<a href="#products">New Arrivals\</a>\</li>
+&#x20;       \</ul>
+&#x20;     \</div>
+
+&#x20;     \<div>
+&#x20;       \<h4>Help\</h4>
+&#x20;       \<ul>
+&#x20;         \<li>\<a href="#">Contact Us\</a>\</li>
+&#x20;         \<li>\<a href="#">Shipping\</a>\</li>
+&#x20;         \<li>\<a href="#">Returns\</a>\</li>
+&#x20;         \<li>\<a href="#">FAQ\</a>\</li>
+&#x20;       \</ul>
+&#x20;     \</div>
+
+&#x20;     \<div>
+&#x20;       \<h4>Follow\</h4>
+&#x20;       \<ul>
+&#x20;         \<li>\<a href="#">Instagram\</a>\</li>
+&#x20;         \<li>\<a href="#">Facebook\</a>\</li>
+&#x20;         \<li>\<a href="#">Pinterest\</a>\</li>
+&#x20;       \</ul>
+&#x20;     \</div>
+&#x20;   \</div>
+&#x20;   \<p style="text-align:center;margin-top:40px;font-size:9px;color:#777;" id="copyrightLine">© RYANTO — Fashion That Moves With You.\</p>
+&#x20; \</footer>
+
+&#x20; \<button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window\.scrollTo({top:0,behavior:'smooth'})">
+&#x20;   \<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">\<path d="M12 19V5M5 12l7-7 7 7">\</path>\</svg>
+&#x20; \</button>
+
+&#x20; \<!-- CART DRAWER (also used for Wishlist view) -->
+&#x20; \<div class="cart-overlay" id="cartOverlay" onclick="closeDrawer()">\</div>
+&#x20; \<div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+&#x20;   \<div class="cart-header">
+&#x20;     \<h2 id="drawerTitle">Your Bag\</h2>
+&#x20;     \<button class="cart-close" onclick="closeDrawer()" aria-label="Close">\&times;\</button>
+&#x20;   \</div>
+&#x20;   \<div class="cart-items" id="drawerItems">\</div>
+&#x20;   \<div class="cart-footer" id="cartFooter">
+&#x20;     \<div class="cart-subtotal">\<span>Subtotal\</span>\<span id="cartSubtotal">₹0\</span>\</div>
+&#x20;     \<button class="btn" style="width:100%;" onclick="checkoutOnWhatsApp()">Checkout on WhatsApp\</button>
+&#x20;     \<p class="cart-checkout-note">Taxes and delivery calculated at confirmation.\</p>
+&#x20;   \</div>
+&#x20; \</div>
+
+&#x20; \<!-- TOASTS -->
+&#x20; \<div class="toast-container" id="toastContainer" aria-live="polite">\</div>
+
+&#x20; \<script>
+&#x20;   /\* =========================================================
+&#x20;      SHARED STORE (localStorage) — cart + wishlist
+&#x20;      Kept in sync with product.html via the same storage keys.
+&#x20;      \========================================================= \*/
+&#x20;   const WHATSAPP_NUMBER = "917306880738";
+
+&#x20;   const Store = {
+&#x20;     CART_KEY: "ryanto_cart",
+&#x20;     WISHLIST_KEY: "ryanto_wishlist",
+&#x20;     getCart() {
+&#x20;       try { return JSON.parse(localStorage.getItem(this.CART_KEY)) || []; }
+&#x20;       catch (e) { return []; }
+&#x20;     },
+&#x20;     saveCart(cart) { localStorage.setItem(this.CART_KEY, JSON.stringify(cart)); },
+&#x20;     getWishlist() {
+&#x20;       try { return JSON.parse(localStorage.getItem(this.WISHLIST_KEY)) || []; }
+&#x20;       catch (e) { return []; }
+&#x20;     },
+&#x20;     saveWishlist(list) { localStorage.setItem(this.WISHLIST_KEY, JSON.stringify(list)); }
+&#x20;   };
+
+&#x20;   let drawerMode = "cart";
+
+&#x20;   function showToast(message) {
+&#x20;     const container = document.getElementById("toastContainer");
+&#x20;     const toast = document.createElement("div");
+&#x20;     toast.className = "toast";
+&#x20;     toast.textContent = message;
+&#x20;     container.appendChild(toast);
+&#x20;     setTimeout(() => toast.remove(), 2600);
+&#x20;   }
+
+&#x20;   function updateBadges() {
+&#x20;     const cart = Store.getCart();
+&#x20;     const cartTotal = cart.reduce((sum, item) => sum + item.qty, 0);
+&#x20;     document.getElementById("cartCount").textContent = cartTotal;
+
+&#x20;     const wishlist = Store.getWishlist();
+&#x20;     const wishBadge = document.getElementById("wishlistCount");
+&#x20;     if (wishlist.length > 0) {
+&#x20;       wishBadge.hidden = false;
+&#x20;       wishBadge.textContent = wishlist.length;
+&#x20;     } else {
+&#x20;       wishBadge.hidden = true;
+&#x20;     }
+
+&#x20;     document.querySelectorAll(".heart[data-id]").forEach(btn => {
+&#x20;       const active = wishlist.includes(btn.dataset.id);
+&#x20;       btn.setAttribute("aria-pressed", active ? "true" : "false");
+&#x20;       btn.querySelector("svg").setAttribute("fill", active ? "currentColor" : "none");
+&#x20;     });
+&#x20;   }
+
+&#x20;   function readProductCard(id) {
+&#x20;     const card = document.querySelector('.product[data-id="' + id + '"]');
+&#x20;     if (!card) return null;
+&#x20;     return {
+&#x20;       id,
+&#x20;       name: card.querySelector(".product-name").textContent.trim(),
+&#x20;       price: parseInt(card.querySelector(".whatsapp-order").dataset.price.replace(/,/g, ""), 10),
+&#x20;       image: card.querySelector("img").getAttribute("src")
+&#x20;     };
+&#x20;   }
+
+&#x20;   function quickAddToCart(button) {
+&#x20;     const id = button.dataset.id;
+&#x20;     const product = readProductCard(id);
+&#x20;     if (!product) return;
+
+&#x20;     const cart = Store.getCart();
+&#x20;     const existing = cart.find(item => item.id === id && !item.size && !item.color);
+&#x20;     if (existing) { existing.qty += 1; }
+&#x20;     else { cart.push({ id, name: product.name, price: product.price, image: product.image, qty: 1, size: "", color: "" }); }
+
+&#x20;     Store.saveCart(cart);
+&#x20;     updateBadges();
+&#x20;     showToast(product.name + " added to bag");
+&#x20;   }
+
+&#x20;   function toggleHeart(button) {
+&#x20;     const id = button.dataset.id;
+&#x20;     let wishlist = Store.getWishlist();
+&#x20;     const active = wishlist.includes(id);
+
+&#x20;     if (active) {
+&#x20;       wishlist = wishlist.filter(w => w !== id);
+&#x20;       showToast("Removed from wishlist");
+&#x20;     } else {
+&#x20;       wishlist.push(id);
+&#x20;       showToast("Added to wishlist");
+&#x20;     }
+
+&#x20;     Store.saveWishlist(wishlist);
+&#x20;     updateBadges();
+&#x20;   }
+
+&#x20;   /\* ---------- CART / WISHLIST DRAWER ---------- \*/
+&#x20;   function openCartDrawer() { openDrawer("cart"); }
+
+&#x20;   function openDrawer(mode) {
+&#x20;     drawerMode = mode;
+&#x20;     document.getElementById("drawerTitle").textContent = mode === "cart" ? "Your Bag" : "Your Wishlist";
+&#x20;     document.getElementById("cartFooter").style.display = mode === "cart" ? "block" : "none";
+&#x20;     renderDrawer();
+&#x20;     document.getElementById("cartOverlay").classList.add("open");
+&#x20;     document.getElementById("cartDrawer").classList.add("open");
+&#x20;   }
+
+&#x20;   function closeDrawer() {
+&#x20;     document.getElementById("cartOverlay").classList.remove("open");
+&#x20;     document.getElementById("cartDrawer").classList.remove("open");
+&#x20;   }
+
+&#x20;   function openCart() { openDrawer("cart"); }
+
+&#x20;   function renderDrawer() {
+&#x20;     const container = document.getElementById("drawerItems");
+&#x20;     container.innerHTML = "";
+
+&#x20;     if (drawerMode === "cart") {
+&#x20;       const cart = Store.getCart();
+&#x20;       if (cart.length === 0) {
+&#x20;         container.innerHTML = '\<div class="cart-empty">\<span>🛍️\</span>Your bag is empty.\</div>';
+&#x20;         document.getElementById("cartSubtotal").textContent = "₹0";
+&#x20;         return;
+&#x20;       }
+&#x20;       let subtotal = 0;
+&#x20;       cart.forEach((item, index) => {
+&#x20;         subtotal += item.price \* item.qty;
+&#x20;         const row = document.createElement("div");
+&#x20;         row\.className = "cart-item";
+&#x20;         row\.innerHTML =
+&#x20;           '\<img src="' + item.image + '" alt="' + item.name + '">' +
+&#x20;           '\<div class="cart-item-info">' +
+&#x20;             '\<div class="cart-item-name">' + item.name + '\</div>' +
+&#x20;             '\<div class="cart-item-meta">' +
+&#x20;               (item.size ? "Size: " + item.size + " · " : "") +
+&#x20;               (item.color ? "Colour: " + item.color + " · " : "") +
+&#x20;               "Qty: " + item.qty +
+&#x20;             '\</div>' +
+&#x20;             '\<div class="cart-item-row">' +
+&#x20;               '\<span class="cart-item-price">₹' + (item.price \* item.qty).toLocaleString("en-IN") + '\</span>' +
+&#x20;               '\<button class="cart-item-remove" onclick="removeCartItem(' + index + ')">Remove\</button>' +
+&#x20;             '\</div>' +
+&#x20;           '\</div>';
+&#x20;         container.appendChild(row);
+&#x20;       });
+&#x20;       document.getElementById("cartSubtotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
+&#x20;     } else {
+&#x20;       const wishlist = Store.getWishlist();
+&#x20;       if (wishlist.length === 0) {
+&#x20;         container.innerHTML = '\<div class="cart-empty">\<span>♡\</span>Your wishlist is empty.\</div>';
+&#x20;         return;
+&#x20;       }
+&#x20;       wishlist.forEach(id => {
+&#x20;         const product = readProductCard(id);
+&#x20;         if (!product) return;
+&#x20;         const row = document.createElement("div");
+&#x20;         row\.className = "cart-item";
+&#x20;         row\.innerHTML =
+&#x20;           '\<img src="' + product.image + '" alt="' + product.name + '">' +
+&#x20;           '\<div class="cart-item-info">' +
+&#x20;             '\<div class="cart-item-name">' + product.name + '\</div>' +
+&#x20;             '\<div class="cart-item-meta">₹' + product.price.toLocaleString("en-IN") + '\</div>' +
+&#x20;             '\<div class="cart-item-row">' +
+&#x20;               '\<a class="cart-item-remove" style="text-decoration:none;" href="product.html?id=' + id + '">View\</a>' +
+&#x20;               '\<button class="cart-item-remove" onclick="removeWishlistItem(\\'' + id + '\\')">Remove\</button>' +
+&#x20;             '\</div>' +
+&#x20;           '\</div>';
+&#x20;         container.appendChild(row);
+&#x20;       });
+&#x20;     }
+&#x20;   }
+
+&#x20;   function removeCartItem(index) {
+&#x20;     const cart = Store.getCart();
+&#x20;     cart.splice(index, 1);
+&#x20;     Store.saveCart(cart);
+&#x20;     updateBadges();
+&#x20;     renderDrawer();
+&#x20;   }
+
+&#x20;   function removeWishlistItem(id) {
+&#x20;     const wishlist = Store.getWishlist().filter(w => w !== id);
+&#x20;     Store.saveWishlist(wishlist);
+&#x20;     updateBadges();
+&#x20;     renderDrawer();
+&#x20;   }
+
+&#x20;   function checkoutOnWhatsApp() {
+&#x20;     const cart = Store.getCart();
+&#x20;     if (cart.length === 0) { showToast("Your bag is empty"); return; }
+
+&#x20;     let total = 0;
+&#x20;     let lines = "Hello RYANTO!%0A%0AI want to order:%0A";
+&#x20;     cart.forEach(item => {
+&#x20;       total += item.price \* item.qty;
+&#x20;       lines += "• " + encodeURIComponent(item.name) +
+&#x20;         (item.size ? " (Size " + item.size + ")" : "") +
+&#x20;         (item.color ? " (" + item.color + ")" : "") +
+&#x20;         " x" + item.qty + " — ₹" + (item.price \* item.qty).toLocaleString("en-IN") + "%0A";
+&#x20;     });
+&#x20;     lines += "%0ATotal: ₹" + total.toLocaleString("en-IN") + "%0A%0APlease confirm availability and delivery details.";
+
+&#x20;     window\.open("[https://wa.me/](https://wa.me/)" + WHATSAPP_NUMBER + "?text=" + lines, "\_blank");
+&#x20;   }
+
+&#x20;   function quickWhatsAppOrder(button) {
+&#x20;     const card = button.closest(".product");
+&#x20;     const name = card.querySelector(".product-name").textContent.trim();
+&#x20;     const price = button.dataset.price;
+
+&#x20;     const message =
+&#x20;       "Hello RYANTO!%0A%0A" +
+&#x20;       "I want to order:%0A" +
+&#x20;       "Product: " + encodeURIComponent(name) + "%0A" +
+&#x20;       "Price: ₹" + encodeURIComponent(price) + "%0A" +
+&#x20;       "Quantity: 1%0A%0A" +
+&#x20;       "Please confirm availability.";
+
+&#x20;     window\.open("[https://wa.me/](https://wa.me/)" + WHATSAPP_NUMBER + "?text=" + message, "\_blank");
+&#x20;   }
+
+&#x20;   function toggleTheme() {
+&#x20;     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+&#x20;     if (isDark) {
+&#x20;       document.documentElement.removeAttribute("data-theme");
+&#x20;       localStorage.setItem("ryanto_theme", "light");
+&#x20;     } else {
+&#x20;       document.documentElement.setAttribute("data-theme", "dark");
+&#x20;       localStorage.setItem("ryanto_theme", "dark");
+&#x20;     }
+&#x20;   }
+
+&#x20;   document.getElementById("copyrightLine").textContent =
+&#x20;     "© " + new Date().getFullYear() + " RYANTO — Fashion That Moves With You.";
+
+&#x20;   const backToTop = document.getElementById("backToTop");
+&#x20;   window\.addEventListener("scroll", () => {
+&#x20;     backToTop.classList.toggle("visible", window\.scrollY > 600);
+&#x20;   });
+
+&#x20;   document.addEventListener("DOMContentLoaded", updateBadges);
+
+&#x20;   document.addEventListener("keydown", e => {
+&#x20;     if (e.key === "Escape") closeDrawer();
+&#x20;   });
+
+&#x20;   function toggleMenu() {
+&#x20;     const nav = document.getElementById("desktopNav");
+&#x20;     const btn = document.querySelector(".mobile-menu");
+
+&#x20;     if (nav.style.display === "flex") {
+&#x20;       nav.style.display = "";
+&#x20;       btn.setAttribute("aria-expanded", "false");
+&#x20;     } else {
+&#x20;       nav.style.display = "flex";
+&#x20;       nav.style.position = "absolute";
+&#x20;       nav.style.top = "65px";
+&#x20;       nav.style.left = "0";
+&#x20;       nav.style.right = "0";
+&#x20;       nav.style.background = "#f4f3ef";
+&#x20;       nav.style.padding = "20px 6%";
+&#x20;       nav.style.flexDirection = "column";
+&#x20;       nav.style.alignItems = "flex-start";
+&#x20;       nav.style.zIndex = "30";
+&#x20;       btn.setAttribute("aria-expanded", "true");
+&#x20;     }
+&#x20;   }
+&#x20; \</script>
+
+\</body>
+\</html>(can you change the color to black of the ryanto)
